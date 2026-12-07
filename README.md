@@ -638,6 +638,7 @@ Limitations today:
   author  = {John Bagshaw},
   title   = {qec: a quantum error correction decoder on an FPGA (Union-Find, surface code, AMD ZCU104)},
   year    = {2026},
-  version = {v1}
+  version = {v1},
+  url     = {https://github.com/taitashaw/qec-decoder-zcu104}
 }
 ```
