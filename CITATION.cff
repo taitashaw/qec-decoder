@@ -8,7 +8,7 @@ authors:
 version: v1
 date-released: 2026-12-06
 license: MIT
-repository-code: "https://github.com/taitashaw/qec-decoder-zcu104"
+repository-code: "https://github.com/taitashaw/qec-decoder"
 keywords:
   - quantum error correction
   - surface code
