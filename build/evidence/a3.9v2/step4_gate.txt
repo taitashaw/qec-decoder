@@ -1,0 +1,36 @@
+== build/zcu104/d11_r1
+TIMING_GATE PASS WNS 1.066 ns TNS 0.000 ns setup failing 0 of 21429 WHS 0.011 ns hold failing 0 of 21429
+145:All user specified timing constraints are met.
+d11_r1 SHA_OK
+== build/zcu104/d3_r1
+TIMING_GATE PASS WNS 1.952 ns TNS 0.000 ns setup failing 0 of 18328 WHS 0.005 ns hold failing 0 of 18328
+145:All user specified timing constraints are met.
+d3_r1 SHA_OK
+== build/zcu104/d3_r3
+TIMING_GATE PASS WNS 1.372 ns TNS 0.000 ns setup failing 0 of 19154 WHS 0.006 ns hold failing 0 of 19154
+145:All user specified timing constraints are met.
+d3_r3 SHA_OK
+== build/zcu104/d5_r1
+TIMING_GATE PASS WNS 1.843 ns TNS 0.000 ns setup failing 0 of 18887 WHS 0.009 ns hold failing 0 of 18887
+145:All user specified timing constraints are met.
+d5_r1 SHA_OK
+== build/zcu104/d5_r5
+TIMING_GATE PASS WNS 0.003 ns TNS 0.000 ns setup failing 0 of 22877 WHS 0.010 ns hold failing 0 of 22877
+145:All user specified timing constraints are met.
+d5_r5 SHA_OK
+== build/zcu104/d7_r1
+TIMING_GATE PASS WNS 1.244 ns TNS 0.000 ns setup failing 0 of 19421 WHS 0.011 ns hold failing 0 of 19421
+145:All user specified timing constraints are met.
+d7_r1 SHA_OK
+== build/zcu104/d7_r7
+TIMING_GATE PASS WNS 0.334 ns TNS 0.000 ns setup failing 0 of 30411 WHS 0.010 ns hold failing 0 of 30411
+145:All user specified timing constraints are met.
+d7_r7 SHA_OK
+== build/zcu104/d9_r1
+TIMING_GATE PASS WNS 1.445 ns TNS 0.000 ns setup failing 0 of 20403 WHS 0.014 ns hold failing 0 of 20403
+145:All user specified timing constraints are met.
+d9_r1 SHA_OK
+== build/zcu104/d9_r9
+TIMING_GATE PASS WNS 0.004 ns TNS 0.000 ns setup failing 0 of 44546 WHS 0.012 ns hold failing 0 of 44546
+145:All user specified timing constraints are met.
+d9_r9 SHA_OK

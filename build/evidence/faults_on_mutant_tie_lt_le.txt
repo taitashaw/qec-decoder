@@ -1,0 +1,21 @@
+# Mutant tie_lt_le distance fault sweeps: rtl/qec_pe.sv line 39, 'nb_cid[k] < best_cid' to 'nb_cid[k] <= best_cid'. Scratch copy, 2026-11-23 08:27 PST
+$ make_exhaustive.py --graph d3_r1.edges --mode faults --max-weight 1
+EXHAUSTIVE d=3 rounds=1 mode=faults max_weight=1 nedge=9 shots=9 obs_ones=3
+(exit 0)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_xfaults1.dets.b8
+tb_qec: FATAL: result timeout (cycle 1000044)
+ID 0x51454344
+(exit 2)
+$ check_faults.py --pred d3_r1_xfaults1.rtl.pred.01 --obs d3_r1_xfaults1.obs.01
+check_faults.py: build/mutant/tie_lt_le/run/d3_r1_xfaults1.rtl.pred.01 has 0 shots, build/mutant/tie_lt_le/run/d3_r1_xfaults1.obs.01 has 9
+(exit 1)
+$ make_exhaustive.py --graph d5_r1.edges --mode faults --max-weight 2
+EXHAUSTIVE d=5 rounds=1 mode=faults max_weight=2 nedge=25 shots=325 obs_ones=105
+(exit 0)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_xfaults2.dets.b8
+tb_qec: FATAL: result timeout (cycle 1000044)
+ID 0x51454344
+(exit 2)
+$ check_faults.py --pred d5_r1_xfaults2.rtl.pred.01 --obs d5_r1_xfaults2.obs.01
+check_faults.py: build/mutant/tie_lt_le/run/d5_r1_xfaults2.rtl.pred.01 has 0 shots, build/mutant/tie_lt_le/run/d5_r1_xfaults2.obs.01 has 325
+(exit 1)

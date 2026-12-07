@@ -1,0 +1,19 @@
+finished t00_empty rc=0
+finished t04_tie rc=0
+finished t01_bulk rc=0
+finished t02_boundary rc=0
+finished d3_r1_p0100_s101 rc=0
+finished d3_r1_p1500_s101 rc=0
+reference t00_empty rc=0
+reference t01_bulk rc=0
+reference t02_boundary rc=0
+reference t04_tie rc=0
+reference d3_r1_p0100_s101 rc=0
+reference d3_r1_p1500_s101 rc=0
+PASS t00_empty: 1 shots, predictions, corrections and cycles equal
+PASS t01_bulk: 1 shots, predictions, corrections and cycles equal
+PASS t02_boundary: 1 shots, predictions, corrections and cycles equal
+PASS t04_tie: 1 shots, predictions, corrections and cycles equal
+PASS d3_r1_p0100_s101: 1000 shots, predictions, corrections and cycles equal
+PASS d3_r1_p1500_s101: 1000 shots, predictions, corrections and cycles equal
+ALL_MATCH

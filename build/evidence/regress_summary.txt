@@ -1,0 +1,12 @@
+# qec regression (full: 18 shot files, 10000 shots each, seed 1, JOBS=8), start 2026-11-23 17:37:49 PST
+STAGE pytest rc=0 179s
+STAGE selftests rc=0 9s
+STAGE exhaustive rc=0 22s
+STAGE gen_shots rc=0 3s
+STAGE rtl rc=0 139s
+STAGE model rc=0 12s
+STAGE compare rc=0 0s
+STAGE header rc=0 1s
+STAGE batch rc=0 6s
+# end 2026-11-23 17:44:00 PST
+REGRESS PASS

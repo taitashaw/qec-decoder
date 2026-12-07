@@ -1,0 +1,46 @@
+qec ZCU104 build summary (2026-12-05 08:05:39 PST)
+rtl_dir           <run>/vivado2/rtl
+part / board      xczu7ev-ffvc1156-2-e / xilinx.com:zcu104:part0:1.1
+code distance D   9
+rounds            1
+NZDET             40
+mm2s framer BEATS 1
+git HEAD          0cd4c0ca28e6662caef27dbd08f12a1bdab40930 (clean)
+rtl sha256        86cea648e93e3bf99c288206efbf09f5aecece82a9ce17d7812d0ef0a4e90ed6  qec_axi.v
+rtl sha256        d8502973a89e9fa11430fa753d8a07a01b39105e13f06b8f7bd3bbb439d52755  qec_axil.sv
+rtl sha256        51341ab6083e6477544d2340d5853979658ec982ff8914bd4365b95deeff9b7a  qec_axis_in.sv
+rtl sha256        3c8866995b6e1f5fcbd5f1726de8e36918409046aa202a90e17cfef6934a3ce6  qec_axis_out.sv
+rtl sha256        70d7b04bf8e9f7109f40c207d2a5341a208924b3c2125e1c7c3b2b3ad361ce85  qec_core.sv
+rtl sha256        b9aea6b52055038151b4005758044ffe97cf2226acb780c2e4d2d3295e647d9a  qec_ctrl.sv
+rtl sha256        be639b1056d3ba0e0d79dcea2e986de73aa03362e5da52d9f0ff00a85b493050  qec_edge.sv
+rtl sha256        c7094a7d02ec0fa3b97b94495d23639695c33e15c4c15eea2db5dbf075815319  qec_pe.sv
+rtl sha256        8e862ffcd55cb6b176e1de1d4368bbd2ee03f6ae57e808e9751b49a19e737e75  qec_pkg.sv
+rtl sha256        96a212486d335990d2a44009191a358476b6fca051a042e9988c0041a4aa03c7  qec_reduce.sv
+rtl sha256        ef3fd144ef1455d78ceaaca09c639393688acc0102b82c50ef40c2ed72b23985  qec_stats.sv
+rtl sha256        4bcc7eca4e14c243ad03f9a6f194a34e3ab5dc5a3862a2e9e1482dbc77e7405e  qec_top.sv
+framer sha256     0d717e522a52058504b906fff6bec6aeef26b64a0260e39182ed1978edadff8e  qec_mm2s_framer.v
+timing            all user specified timing constraints are met
+WNS               1.445 ns
+TNS               0.000 ns
+setup failing     0 of 20403 endpoints
+WHS               0.014 ns
+THS               0.000 ns
+hold failing      0 of 20403 endpoints
+WPWS              1.833 ns (pulse width failing 0 of 7026)
+LUT               6429
+FF                6279
+BRAM tiles        3
+URAM              0
+DSP               0
+pl_clk0           requested 150 MHz, actual 150.000000 MHz (FREQ_HZ 150000000)
+clock             clk_pl_0 period 6.666 ns (150.015 MHz)
+qec window        0xA0000000 to 0xA0000FFF (4 KB), M_AXI_HPM0_FPD 32-bit
+dma window        0xA0010000 to 0xA001FFFF (64 KB)
+dma streams       MM2S -> mm2s_framer -> qec/s_axis, qec/m_axis -> S2MM, HP0/HP1 FPD
+interrupt         pl_ps_irq0 bit 0 mm2s_introut, bit 1 s2mm_introut, bit 2 qec/irq
+bitstream         <build>/vivado2/zcu104/d9_r1/qec_zcu104.bit
+bitstream size    19311227 bytes
+bitstream sha256  7a585e840be28dbe45b95be4e20d8396e5f85e0914639a4d87409bd290cd3b97
+xsa               <build>/vivado2/zcu104/d9_r1/qec_zcu104.xsa (1338861 bytes)
+critical warnings synth_1 0, impl_1 0 (runme.log)
+reports           <build>/vivado2/zcu104/d9_r1/reports

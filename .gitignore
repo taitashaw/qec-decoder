@@ -1,0 +1,17 @@
+.venv
+.venv/
+build/
+shots/*.b8
+shots/*.01
+sim/obj_dir*/
+*.jou
+*.log
+*.pyc
+__pycache__/
+.pytest_cache/
+sim/xsim/work_*/
+sim/xsim/jobs_*/
+sim/xsim/out_*/
+sim/xsim/ref_*/
+shots/*.stim
+shots/manifest.json

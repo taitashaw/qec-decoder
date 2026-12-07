@@ -1,0 +1,112 @@
+[
+  {
+    "mode": "cc",
+    "d": 3,
+    "rounds": 1,
+    "p": 0.08,
+    "seed": 101,
+    "shots": 20000,
+    "pilot_shots": 100000,
+    "pilot_errors": 8242,
+    "base": "d3_r1_p0800_s101"
+  },
+  {
+    "mode": "cc",
+    "d": 5,
+    "rounds": 1,
+    "p": 0.08,
+    "seed": 101,
+    "shots": 20000,
+    "pilot_shots": 100000,
+    "pilot_errors": 7717,
+    "base": "d5_r1_p0800_s101"
+  },
+  {
+    "mode": "cc",
+    "d": 7,
+    "rounds": 1,
+    "p": 0.08,
+    "seed": 101,
+    "shots": 20000,
+    "pilot_shots": 100000,
+    "pilot_errors": 7068,
+    "base": "d7_r1_p0800_s101"
+  },
+  {
+    "mode": "cc",
+    "d": 9,
+    "rounds": 1,
+    "p": 0.08,
+    "seed": 101,
+    "shots": 20000,
+    "pilot_shots": 100000,
+    "pilot_errors": 6372,
+    "base": "d9_r1_p0800_s101"
+  },
+  {
+    "mode": "cc",
+    "d": 11,
+    "rounds": 1,
+    "p": 0.08,
+    "seed": 101,
+    "shots": 20000,
+    "pilot_shots": 100000,
+    "pilot_errors": 5843,
+    "base": "d11_r1_p0800_s101"
+  },
+  {
+    "mode": "phen",
+    "d": 3,
+    "rounds": 3,
+    "p": 0.02,
+    "seed": 101,
+    "shots": 20000,
+    "pilot_shots": 100000,
+    "pilot_errors": 5016,
+    "base": "d3_r3_p0200_s101"
+  },
+  {
+    "mode": "phen",
+    "d": 5,
+    "rounds": 5,
+    "p": 0.02,
+    "seed": 101,
+    "shots": 20000,
+    "pilot_shots": 100000,
+    "pilot_errors": 3976,
+    "base": "d5_r5_p0200_s101"
+  },
+  {
+    "mode": "phen",
+    "d": 7,
+    "rounds": 7,
+    "p": 0.02,
+    "seed": 101,
+    "shots": 20000,
+    "pilot_shots": 100000,
+    "pilot_errors": 2850,
+    "base": "d7_r7_p0200_s101"
+  },
+  {
+    "mode": "phen",
+    "d": 9,
+    "rounds": 9,
+    "p": 0.02,
+    "seed": 101,
+    "shots": 20000,
+    "pilot_shots": 100000,
+    "pilot_errors": 2003,
+    "base": "d9_r9_p0200_s101"
+  },
+  {
+    "mode": "phen",
+    "d": 11,
+    "rounds": 11,
+    "p": 0.02,
+    "seed": 101,
+    "shots": 20000,
+    "pilot_shots": 100000,
+    "pilot_errors": 1314,
+    "base": "d11_r11_p0200_s101"
+  }
+]

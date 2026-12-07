@@ -1,0 +1,57 @@
+# RTL (Verilator, sim/run_shot.sh) vs model (model/qec_model.py), bit-exact pred and corr, 18 files of 10000 shots, seed 1, run 2026-11-23 17:43:53 PST
+PASS d11_r11_p0100_s1 shots=1000
+PASS d11_r1_p0300_s1 shots=1000
+PASS d3_r1_p0100_s1 shots=10000
+PASS d3_r1_p0300_s1 shots=10000
+PASS d3_r1_p0500_s1 shots=10000
+PASS d3_r3_p0100_s1 shots=10000
+PASS d3_r3_p0300_s1 shots=10000
+PASS d5_r1_p0100_s1 shots=10000
+PASS d5_r1_p0300_s1 shots=10000
+PASS d5_r1_p0500_s1 shots=10000
+PASS d5_r5_p0100_s1 shots=10000
+PASS d5_r5_p0300_s1 shots=10000
+PASS d7_r1_p0100_s1 shots=10000
+PASS d7_r1_p0300_s1 shots=10000
+PASS d7_r1_p0500_s1 shots=10000
+PASS d7_r7_p0100_s1 shots=1000
+PASS d9_r1_p0300_s1 shots=1000
+PASS d9_r9_p0100_s1 shots=1000
+TOTAL 18 files, 135000 shots: 135000 pass, 0 fail
+HDR d11_r11_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d11_r11_p0100_s1 MATCH
+HDR d11_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d11_r1_p0300_s1 MATCH
+HDR d3_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r1_p0100_s1 MATCH
+HDR d3_r1_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r1_p0300_s1 MATCH
+HDR d3_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r1_p0500_s1 MATCH
+HDR d3_r3_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r3_p0100_s1 MATCH
+HDR d3_r3_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r3_p0300_s1 MATCH
+HDR d5_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r1_p0100_s1 MATCH
+HDR d5_r1_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r1_p0300_s1 MATCH
+HDR d5_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r1_p0500_s1 MATCH
+HDR d5_r5_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r5_p0100_s1 MATCH
+HDR d5_r5_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r5_p0300_s1 MATCH
+HDR d7_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d7_r1_p0100_s1 MATCH
+HDR d7_r1_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d7_r1_p0300_s1 MATCH
+HDR d7_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d7_r1_p0500_s1 MATCH
+HDR d7_r7_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d7_r7_p0100_s1 MATCH
+HDR d9_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d9_r1_p0300_s1 MATCH
+HDR d9_r9_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d9_r9_p0100_s1 MATCH
+HDR TOTAL 18 files: 18 match, 0 fail

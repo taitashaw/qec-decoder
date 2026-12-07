@@ -1,0 +1,14 @@
+ref ZCU104 build summary (2026-11-03 20:59:45 PST)
+timing            all user specified timing constraints are met
+WNS               1.739 ns
+TNS               0.000 ns
+setup failing     0 of 26281 endpoints
+WHS               0.005 ns
+LUT               4680
+FF                5728
+BRAM tiles        82
+URAM              0
+DSP               78
+pl_clk0           requested 150 MHz, actual 150.000000 MHz (FREQ_HZ 150000000)
+clock             clk_pl_0 period 6.666 ns (150.015 MHz)
+bitstream sha256  f59a8cf2afe2617dc7eb596f2be51832e06e00d8d532f18a46fcb6fd237163bc

@@ -1,0 +1,10 @@
+# .venv/bin/python -m pytest -q -p no:cacheprovider, run from the repository root on tree bcb7a006d7a3 (this repository before this file and the README row citing it were added). Changed after this run: README.md, LICENSE, CITATION.cff and prose lines of SPEC.md, rtl/NOTES.md, model/NOTES.md, sim/xsim/integ/README.md and one evidence note (no test reads them), and one comment in sim/tests/test_rtl_units.py. Python 3.12.3, Verilator 5.020. 2026-12-06 15:16 PST
+........................................................................ [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 45%]
+........................................................................ [ 60%]
+........................................................................ [ 75%]
+........................................................................ [ 90%]
+............................................                             [100%]
+476 passed in 388.73s (0:06:28)
+rc=0

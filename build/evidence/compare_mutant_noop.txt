@@ -1,0 +1,65 @@
+# Mutant noop regression shots, RTL vs model: rtl/qec_pe.sv line 39, 'nb_cid[k] < best_cid' to 'nb_cid[k] < best_cid /* noop */'. Scratch copy, 2026-12-05 06:57 PST
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 175506 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d3_r1.edges --dets d3_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=1236 overflows=0 events=5457
+(exit 0)
+$ model/compare.py rtl model --graph d3_r1.edges --dets d3_r1_p0500_s1.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 10000 shots, 0 fail
+(exit 0)
+$ sim/hdr_check.py rtl model --name d3_r1_p0500_s1
+HDR d3_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r1_p0500_s1 MATCH
+(exit 0)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 256188 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=1958 overflows=0 events=17621
+(exit 0)
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_p0500_s1.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 10000 shots, 0 fail
+(exit 0)
+$ sim/hdr_check.py rtl model --name d5_r1_p0500_s1
+HDR d5_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r1_p0500_s1 MATCH
+(exit 0)
+$ sim/run_shot.sh (QEC_D=7 QEC_ROUNDS=1, mutant RTL) d7_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 331347 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d7_r1.edges --dets d7_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=2581 overflows=0 events=36543
+(exit 0)
+$ model/compare.py rtl model --graph d7_r1.edges --dets d7_r1_p0500_s1.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 10000 shots, 0 fail
+(exit 0)
+$ sim/hdr_check.py rtl model --name d7_r1_p0500_s1
+HDR d7_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d7_r1_p0500_s1 MATCH
+(exit 0)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=3, mutant RTL) d3_r3_p0300_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 258915 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d3_r3.edges --dets d3_r3_p0300_s1.dets.b8
+MODEL shots=10000 pred_ones=2549 overflows=0 events=19554
+(exit 0)
+$ model/compare.py rtl model --graph d3_r3.edges --dets d3_r3_p0300_s1.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 10000 shots, 0 fail
+(exit 0)
+$ sim/hdr_check.py rtl model --name d3_r3_p0300_s1
+HDR d3_r3_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r3_p0300_s1 MATCH
+(exit 0)

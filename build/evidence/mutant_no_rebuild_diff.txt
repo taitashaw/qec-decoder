@@ -1,0 +1,12 @@
+# Mutation: rtl/qec_core.sv line 49, 'assign pe_load = load | rebuild;' to 'assign pe_load = load;'. Scratch copy, 2026-12-05 06:57 PST
+--- rtl/qec_core.sv
++++ build/mutant/no_rebuild/rtl/qec_core.sv
+@@ -46,7 +46,7 @@
+   always_ff @(posedge clk)
+     if (syn_valid && syn_ready) syn_q <= syn;
+ 
+-  assign pe_load = load | rebuild;
++  assign pe_load = load;
+   assign peel    = peel1 & ~res_overflow;
+ 
+   for (genvar v = 0; v < NZDET; v++) begin : g_pe

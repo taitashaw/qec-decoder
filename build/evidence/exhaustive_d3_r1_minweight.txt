@@ -1,0 +1,5 @@
+# d=3 rounds=1 correction weight vs brute-force minimum weight (recorded only, no pass rule), RTL corrections, run 2026-11-23 17:40 PST
+$ minweight_d3.py --graph d3_r1.edges --corr d3_r1_xall.rtl.corr.01
+syndromes=16 weight_equal=14 weight_above=2
+ABOVE shot 7 weight 3 min 2
+ABOVE shot 14 weight 3 min 2

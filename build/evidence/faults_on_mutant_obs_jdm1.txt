@@ -1,0 +1,152 @@
+# Mutant obs_jdm1 distance fault sweeps: rtl/qec_pkg.sv line 106, '(r < D)' to '(r < D || (r >= D*D - D && r < D*D))'. Scratch copy, 2026-12-05 06:57 PST
+$ make_exhaustive.py --graph d3_r1.edges --mode faults --max-weight 1
+EXHAUSTIVE d=3 rounds=1 mode=faults max_weight=1 nedge=9 shots=9 obs_ones=3
+(exit 0)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_xfaults1.dets.b8
+tb_qec: INVARIANT shot 6: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 7: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 8: observable mismatch: pred 1 corr 0
+ID 0x51454344
+done 9 shot(s), 3 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 378 cycles simulated
+(exit 3)
+$ check_faults.py --pred d3_r1_xfaults1.rtl.pred.01 --obs d3_r1_xfaults1.obs.01
+FAULTS shots=9 logical_fail=3
+LOGICAL_FAIL shot 6 pred 1 actual 0
+LOGICAL_FAIL shot 7 pred 1 actual 0
+LOGICAL_FAIL shot 8 pred 1 actual 0
+(exit 1)
+$ make_exhaustive.py --graph d5_r1.edges --mode faults --max-weight 2
+EXHAUSTIVE d=5 rounds=1 mode=faults max_weight=2 nedge=25 shots=325 obs_ones=105
+(exit 0)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_xfaults2.dets.b8
+tb_qec: INVARIANT shot 20: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 21: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 22: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 23: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 24: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 44: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 45: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 46: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 47: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 48: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 67: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 68: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 69: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 70: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 71: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 89: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 90: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 91: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 92: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 93: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 110: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 111: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 112: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 113: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 114: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 130: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 131: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 132: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 133: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 134: observable mismatch: pred 0 corr 1
+tb_qec: INVARIANT shot 149: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 150: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 151: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 152: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 153: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 167: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 168: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 169: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 170: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 171: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 184: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 185: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 186: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 187: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 188: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 200: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 201: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 202: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 203: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 204: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 215: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 216: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 217: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 218: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 219: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 229: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 230: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 231: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 232: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 233: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 242: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 243: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 244: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 245: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 246: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 254: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 255: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 256: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 257: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 258: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 265: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 266: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 267: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 268: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 269: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 275: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 276: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 277: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 278: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 279: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 284: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 285: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 286: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 287: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 288: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 292: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 293: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 294: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 295: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 296: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 299: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 300: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 301: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 302: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 303: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 305: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 306: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 307: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 308: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 309: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 310: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 311: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 312: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 313: observable mismatch: pred 1 corr 0
+tb_qec: INVARIANT shot 314: observable mismatch: pred 1 corr 0
+ID 0x51454344
+done 325 shot(s), 105 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 10822 cycles simulated
+(exit 3)
+$ check_faults.py --pred d5_r1_xfaults2.rtl.pred.01 --obs d5_r1_xfaults2.obs.01
+FAULTS shots=325 logical_fail=105
+LOGICAL_FAIL shot 20 pred 1 actual 0
+LOGICAL_FAIL shot 21 pred 1 actual 0
+LOGICAL_FAIL shot 22 pred 1 actual 0
+LOGICAL_FAIL shot 23 pred 1 actual 0
+LOGICAL_FAIL shot 24 pred 1 actual 0
+LOGICAL_FAIL shot 44 pred 0 actual 1
+LOGICAL_FAIL shot 45 pred 0 actual 1
+LOGICAL_FAIL shot 46 pred 0 actual 1
+LOGICAL_FAIL shot 47 pred 0 actual 1
+LOGICAL_FAIL shot 48 pred 0 actual 1
+LOGICAL_FAIL shot 67 pred 0 actual 1
+LOGICAL_FAIL shot 68 pred 0 actual 1
+LOGICAL_FAIL shot 69 pred 0 actual 1
+LOGICAL_FAIL shot 70 pred 0 actual 1
+LOGICAL_FAIL shot 71 pred 0 actual 1
+LOGICAL_FAIL shot 89 pred 0 actual 1
+LOGICAL_FAIL shot 90 pred 0 actual 1
+LOGICAL_FAIL shot 91 pred 0 actual 1
+LOGICAL_FAIL shot 92 pred 0 actual 1
+LOGICAL_FAIL shot 93 pred 0 actual 1
+(exit 1)

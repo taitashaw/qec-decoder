@@ -1,0 +1,77 @@
+# Mutant no_rebuild d3_r1 and d5_r1 exhaustive sweeps, RTL vs model: rtl/qec_core.sv line 49, 'assign pe_load = load | rebuild;' to 'assign pe_load = load;'. Scratch copy, 2026-12-05 06:57 PST
+$ make_exhaustive.py --graph d3_r1.edges --mode all
+EXHAUSTIVE d=3 rounds=1 mode=all nzdet=4 shots=16
+(exit 0)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_xall.dets.b8
+ID 0x51454344
+done 16 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 535 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d3_r1.edges --dets d3_r1_xall.dets.b8
+MODEL shots=16 pred_ones=5 overflows=0 events=32
+(exit 0)
+$ model/compare.py rtl model --graph d3_r1.edges --dets d3_r1_xall.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 16 shots, 0 fail
+(exit 0)
+$ sim/hdr_check.py rtl model --name d3_r1_xall
+HDR d3_r1_xall MATCH: 16 shots, 0 fail
+COUNTERS d3_r1_xall MATCH
+(exit 0)
+$ make_exhaustive.py --graph d5_r1.edges --mode all
+EXHAUSTIVE d=5 rounds=1 mode=all nzdet=12 shots=4096
+(exit 0)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_xall.dets.b8
+ID 0x51454344
+done 4096 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 139836 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_xall.dets.b8
+MODEL shots=4096 pred_ones=1685 overflows=0 events=24576
+(exit 0)
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_xall.dets.b8
+FAIL shot 130 corr_diff_edges=[11, 12, 15, 17, 20, 21] pred A=0 B=0
+FAIL shot 131 corr_diff_edges=[5, 6, 10, 12, 15, 17, 20, 21] pred A=0 B=0
+FAIL shot 135 corr_diff_edges=[0, 5, 10, 11, 12, 17, 21] pred A=1 B=0
+FAIL shot 193 corr_diff_edges=[0, 2, 6, 7] pred A=1 B=1
+FAIL shot 225 corr_diff_edges=[2, 7, 12, 17, 21] pred A=1 B=0
+FAIL shot 278 corr_diff_edges=[0, 6, 11, 15, 20] pred A=0 B=1
+FAIL shot 300 corr_diff_edges=[0, 5, 10, 16, 21] pred A=1 B=0
+FAIL shot 449 corr_diff_edges=[0, 2, 6, 7] pred A=0 B=0
+FAIL shot 520 corr_diff_edges=[11, 12, 15, 18, 20, 23] pred A=0 B=0
+FAIL shot 593 corr_diff_edges=[0, 6, 12, 18, 23] pred A=0 B=1
+FAIL shot 776 corr_diff_edges=[7, 8, 11, 13, 15, 17, 20, 21] pred A=0 B=0
+FAIL shot 840 corr_diff_edges=[2, 8, 11, 12, 13, 15, 20] pred A=1 B=0
+FAIL shot 1153 corr_diff_edges=[0, 4, 6, 9, 12, 13] pred A=1 B=1
+FAIL shot 1169 corr_diff_edges=[0, 4, 6, 9, 12, 13] pred A=0 B=0
+FAIL shot 1185 corr_diff_edges=[4, 9, 13, 17, 21] pred A=1 B=0
+FAIL shot 1217 corr_diff_edges=[0, 2, 6, 7] pred A=0 B=0
+FAIL shot 1249 corr_diff_edges=[2, 7, 12, 17, 21] pred A=0 B=1
+FAIL shot 1265 corr_diff_edges=[4, 9, 13, 17, 21] pred A=1 B=0
+FAIL shot 1409 corr_diff_edges=[0, 4, 6, 9, 12, 13] pred A=0 B=0
+FAIL shot 1544 corr_diff_edges=[11, 12, 15, 18, 20, 23] pred A=1 B=1
+INVARIANT A fail=0 B fail=0
+MISMATCH: 4096 shots, 101 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d5_r1_xall
+HDR d5_r1_xall FAIL shot 135 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_xall FAIL shot 225 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_xall FAIL shot 278 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall FAIL shot 300 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_xall FAIL shot 593 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall FAIL shot 840 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_xall FAIL shot 1185 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_xall FAIL shot 1249 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall FAIL shot 1265 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_xall FAIL shot 1617 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_xall FAIL shot 1672 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall FAIL shot 1713 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall FAIL shot 1745 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_xall FAIL shot 2069 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall FAIL shot 2071 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall FAIL shot 2076 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall FAIL shot 2079 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall FAIL shot 2101 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall FAIL shot 2103 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall FAIL shot 2109 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_xall MISMATCH: 4096 shots, 41 fail
+COUNTERS d5_r1_xall MISMATCH PRED_ONES rtl=1684 model=1685
+(exit 1)

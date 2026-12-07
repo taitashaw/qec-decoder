@@ -1,0 +1,12 @@
+# Mutation: rtl/qec_axis_out.sv line 77, '5'b0, res_overflow' to '5'b00001, res_overflow'. Scratch copy, 2026-12-05 06:58 PST
+--- rtl/qec_axis_out.sv
++++ build/mutant/hdr_rsvd/rtl/qec_axis_out.sv
+@@ -74,7 +74,7 @@
+   // Data path: no reset needed, only read while full = 1.
+   always_ff @(posedge clk) begin
+     if (load) begin
+-      sreg[0]     <= {ld_cycles, shots_done[7:0], ld_events, 5'b0, res_overflow, res_len_err, ld_pred};
++      sreg[0]     <= {ld_cycles, shots_done[7:0], ld_events, 5'b00001, res_overflow, res_len_err, ld_pred};
+       hdr_pred    <= ld_pred;
+       hdr_len_err <= res_len_err;
+       hdr_ovf     <= res_overflow;

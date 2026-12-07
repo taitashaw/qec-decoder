@@ -1,0 +1,17 @@
+# Mutant tie_lt_le d3_r1 exhaustive sweep, RTL vs model: rtl/qec_pe.sv line 39, 'nb_cid[k] < best_cid' to 'nb_cid[k] <= best_cid'. Scratch copy, 2026-11-23 08:27 PST
+$ make_exhaustive.py --graph d3_r1.edges --mode all
+EXHAUSTIVE d=3 rounds=1 mode=all nzdet=4 shots=16
+(exit 0)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_xall.dets.b8
+tb_qec: FATAL: result timeout (cycle 1000084)
+ID 0x51454344
+(exit 2)
+$ model/qec_model.py --graph d3_r1.edges --dets d3_r1_xall.dets.b8
+MODEL shots=16 pred_ones=5 overflows=0 events=32
+(exit 0)
+$ model/compare.py rtl model --graph d3_r1.edges --dets d3_r1_xall.dets.b8
+ERROR shot counts differ: A 2, B 16
+ERROR invariant A: shot counts differ: dets 16 corr 2 pred 2
+INVARIANT A fail=? B fail=0
+MISMATCH: 2 shots, 0 fail
+(exit 1)

@@ -1,0 +1,10 @@
+d11_r11 <- ooc_phen_d11/run_8.000.log: OOC d11_r11 rc=0
+d11_r1 <- ooc_cc_d11/run_6.667.log: OOC d11_r1 rc=0
+d3_r1 <- ooc_cc_d3/run_6.667.log: OOC d3_r1 rc=0
+d3_r3 <- ooc_phen_d3/run_6.667.log: OOC d3_r3 rc=0
+d5_r1 <- ooc_cc_d5/run_6.667.log: OOC d5_r1 rc=0
+d5_r5 <- ooc_phen_d5/run_6.667.log: OOC d5_r5 rc=0
+d7_r1 <- ooc_cc_d7/run_6.667.log: OOC d7_r1 rc=0
+d7_r7 <- ooc_phen_d7/run_8.000.log: OOC d7_r7 rc=0
+d9_r1 <- ooc_cc_d9/run_6.667.log: OOC d9_r1 rc=0
+d9_r9 <- ooc_phen_d9/run_8.000.log: OOC d9_r9 rc=0

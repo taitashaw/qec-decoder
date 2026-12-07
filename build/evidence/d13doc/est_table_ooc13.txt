@@ -1,0 +1,5 @@
+| D | rounds | LUT est | LUT meas | LUT ratio | FF est | FF meas | FF ratio | fmax Helios (MHz) | fmax meas (MHz) | DSP | flag |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 13 | 1 | 14501 | 7747 | 0.53 | 4785 | 3244 | 0.68 | 140.0 | 175.4 | 0 | ok |
+| 13 | 13 | 184600 | 188828 | 1.02 | 56377 | 37644 | 0.67 | 140.0 | 101.9 | 0 | ok |
+D13_GO n/a

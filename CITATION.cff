@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use qec, please cite it as below."
+title: "qec: a quantum error correction decoder on an FPGA (Union-Find, surface code, AMD ZCU104)"
+type: software
+authors:
+  - family-names: Bagshaw
+    given-names: John
+version: v1
+license: MIT
+keywords:
+  - quantum error correction
+  - surface code
+  - Union-Find decoder
+  - FPGA
+  - SystemVerilog
+  - Zynq UltraScale+

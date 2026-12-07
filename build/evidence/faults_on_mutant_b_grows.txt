@@ -1,0 +1,502 @@
+# Mutant b_grows distance fault sweeps: rtl/qec_core.sv line 64, 'assign nb_odd[k] = 1'b0;' to 'assign nb_odd[k] = 1'b1;'. Scratch copy, 2026-12-05 06:57 PST
+$ make_exhaustive.py --graph d3_r1.edges --mode faults --max-weight 1
+EXHAUSTIVE d=3 rounds=1 mode=faults max_weight=1 nedge=9 shots=9 obs_ones=3
+(exit 0)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_xfaults1.dets.b8
+tb_qec: OVERFLOW shot 0: header 0x0000005600000104
+tb_qec: INVARIANT shot 0: syndrome mismatch: dets 0100 corr 0000
+tb_qec: OVERFLOW shot 1: header 0x0000005601000104
+tb_qec: INVARIANT shot 1: syndrome mismatch: dets 0100 corr 0000
+tb_qec: OVERFLOW shot 2: header 0x0000005802000104
+tb_qec: INVARIANT shot 2: syndrome mismatch: dets 0001 corr 0000
+tb_qec: OVERFLOW shot 6: header 0x0000005706000104
+tb_qec: INVARIANT shot 6: syndrome mismatch: dets 1000 corr 0000
+tb_qec: OVERFLOW shot 7: header 0x0000005607000104
+tb_qec: INVARIANT shot 7: syndrome mismatch: dets 0010 corr 0000
+tb_qec: OVERFLOW shot 8: header 0x0000005608000104
+tb_qec: INVARIANT shot 8: syndrome mismatch: dets 0010 corr 0000
+ID 0x51454344
+done 9 shot(s), 6 invariant failure(s), 0 LEN_ERR, 6 OVERFLOW, 0 counter mismatch(es), 737 cycles simulated
+(exit 3)
+$ check_faults.py --pred d3_r1_xfaults1.rtl.pred.01 --obs d3_r1_xfaults1.obs.01
+FAULTS shots=9 logical_fail=3
+LOGICAL_FAIL shot 0 pred 0 actual 1
+LOGICAL_FAIL shot 1 pred 0 actual 1
+LOGICAL_FAIL shot 2 pred 0 actual 1
+(exit 1)
+$ make_exhaustive.py --graph d5_r1.edges --mode faults --max-weight 2
+EXHAUSTIVE d=5 rounds=1 mode=faults max_weight=2 nedge=25 shots=325 obs_ones=105
+(exit 0)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_xfaults2.dets.b8
+tb_qec: OVERFLOW shot 0: header 0x000000da00000104
+tb_qec: INVARIANT shot 0: syndrome mismatch: dets 001000000000 corr 000000000000
+tb_qec: OVERFLOW shot 1: header 0x000000da01000104
+tb_qec: INVARIANT shot 1: syndrome mismatch: dets 001000000000 corr 000000000000
+tb_qec: OVERFLOW shot 2: header 0x000000d802000104
+tb_qec: INVARIANT shot 2: syndrome mismatch: dets 000000100000 corr 000000000000
+tb_qec: OVERFLOW shot 3: header 0x000000d803000104
+tb_qec: INVARIANT shot 3: syndrome mismatch: dets 000000100000 corr 000000000000
+tb_qec: OVERFLOW shot 4: header 0x000000dc04000104
+tb_qec: INVARIANT shot 4: syndrome mismatch: dets 000000000010 corr 000000000000
+tb_qec: OVERFLOW shot 20: header 0x000000db14000104
+tb_qec: INVARIANT shot 20: syndrome mismatch: dets 010000000000 corr 000000000000
+tb_qec: OVERFLOW shot 21: header 0x000000d815000104
+tb_qec: INVARIANT shot 21: syndrome mismatch: dets 000001000000 corr 000000000000
+tb_qec: OVERFLOW shot 22: header 0x000000d816000104
+tb_qec: INVARIANT shot 22: syndrome mismatch: dets 000001000000 corr 000000000000
+tb_qec: OVERFLOW shot 23: header 0x000000da17000104
+tb_qec: INVARIANT shot 23: syndrome mismatch: dets 000000000100 corr 000000000000
+tb_qec: OVERFLOW shot 24: header 0x000000da18000104
+tb_qec: INVARIANT shot 24: syndrome mismatch: dets 000000000100 corr 000000000000
+tb_qec: OVERFLOW shot 26: header 0x000000d81a000204
+tb_qec: INVARIANT shot 26: syndrome mismatch: dets 001000100000 corr 000000000000
+tb_qec: OVERFLOW shot 27: header 0x000000d81b000204
+tb_qec: INVARIANT shot 27: syndrome mismatch: dets 001000100000 corr 000000000000
+tb_qec: OVERFLOW shot 28: header 0x000000d81c000204
+tb_qec: INVARIANT shot 28: syndrome mismatch: dets 001000000010 corr 000000000000
+tb_qec: OVERFLOW shot 29: header 0x000000dd1d000104
+tb_qec: INVARIANT shot 29: syndrome mismatch: dets 100000000000 corr 000000000000
+tb_qec: OVERFLOW shot 30: header 0x000000dd1e000104
+tb_qec: INVARIANT shot 30: syndrome mismatch: dets 000010000000 corr 000000000000
+tb_qec: OVERFLOW shot 31: header 0x000000dc1f000304
+tb_qec: INVARIANT shot 31: syndrome mismatch: dets 001010100000 corr 000000000000
+tb_qec: OVERFLOW shot 32: header 0x000000df20000304
+tb_qec: INVARIANT shot 32: syndrome mismatch: dets 001000101000 corr 000000000000
+tb_qec: OVERFLOW shot 33: header 0x000000df21000304
+tb_qec: INVARIANT shot 33: syndrome mismatch: dets 001000001010 corr 000000000000
+tb_qec: OVERFLOW shot 34: header 0x000000dc22000304
+tb_qec: INVARIANT shot 34: syndrome mismatch: dets 101100000000 corr 000000000000
+tb_qec: OVERFLOW shot 35: header 0x000000e123000304
+tb_qec: INVARIANT shot 35: syndrome mismatch: dets 001110000000 corr 000000000000
+tb_qec: OVERFLOW shot 36: header 0x000000dd24000304
+tb_qec: INVARIANT shot 36: syndrome mismatch: dets 001010010000 corr 000000000000
+tb_qec: OVERFLOW shot 37: header 0x000000df25000304
+tb_qec: INVARIANT shot 37: syndrome mismatch: dets 001000011000 corr 000000000000
+tb_qec: OVERFLOW shot 38: header 0x000000df26000304
+tb_qec: INVARIANT shot 38: syndrome mismatch: dets 001000001001 corr 000000000000
+tb_qec: OVERFLOW shot 39: header 0x000000e327000304
+tb_qec: INVARIANT shot 39: syndrome mismatch: dets 011100000000 corr 000000000000
+tb_qec: OVERFLOW shot 40: header 0x000000e128000304
+tb_qec: INVARIANT shot 40: syndrome mismatch: dets 001101000000 corr 000000000000
+tb_qec: OVERFLOW shot 41: header 0x000000e129000304
+tb_qec: INVARIANT shot 41: syndrome mismatch: dets 001001010000 corr 000000000000
+tb_qec: OVERFLOW shot 42: header 0x000000df2a000304
+tb_qec: INVARIANT shot 42: syndrome mismatch: dets 001000010100 corr 000000000000
+tb_qec: OVERFLOW shot 43: header 0x000000e12b000304
+tb_qec: INVARIANT shot 43: syndrome mismatch: dets 001000000101 corr 000000000000
+tb_qec: OVERFLOW shot 44: header 0x000000da2c000204
+tb_qec: INVARIANT shot 44: syndrome mismatch: dets 011000000000 corr 000000000000
+tb_qec: OVERFLOW shot 45: header 0x000000d82d000204
+tb_qec: INVARIANT shot 45: syndrome mismatch: dets 001001000000 corr 000000000000
+tb_qec: OVERFLOW shot 46: header 0x000000d82e000204
+tb_qec: INVARIANT shot 46: syndrome mismatch: dets 001001000000 corr 000000000000
+tb_qec: OVERFLOW shot 47: header 0x000000d82f000204
+tb_qec: INVARIANT shot 47: syndrome mismatch: dets 001000000100 corr 000000000000
+tb_qec: OVERFLOW shot 48: header 0x000000d830000204
+tb_qec: INVARIANT shot 48: syndrome mismatch: dets 001000000100 corr 000000000000
+tb_qec: OVERFLOW shot 49: header 0x000000d831000204
+tb_qec: INVARIANT shot 49: syndrome mismatch: dets 001000100000 corr 000000000000
+tb_qec: OVERFLOW shot 50: header 0x000000d832000204
+tb_qec: INVARIANT shot 50: syndrome mismatch: dets 001000100000 corr 000000000000
+tb_qec: OVERFLOW shot 51: header 0x000000d833000204
+tb_qec: INVARIANT shot 51: syndrome mismatch: dets 001000000010 corr 000000000000
+tb_qec: OVERFLOW shot 52: header 0x000000dd34000104
+tb_qec: INVARIANT shot 52: syndrome mismatch: dets 100000000000 corr 000000000000
+tb_qec: OVERFLOW shot 53: header 0x000000dd35000104
+tb_qec: INVARIANT shot 53: syndrome mismatch: dets 000010000000 corr 000000000000
+tb_qec: OVERFLOW shot 54: header 0x000000dc36000304
+tb_qec: INVARIANT shot 54: syndrome mismatch: dets 001010100000 corr 000000000000
+tb_qec: OVERFLOW shot 55: header 0x000000df37000304
+tb_qec: INVARIANT shot 55: syndrome mismatch: dets 001000101000 corr 000000000000
+tb_qec: OVERFLOW shot 56: header 0x000000df38000304
+tb_qec: INVARIANT shot 56: syndrome mismatch: dets 001000001010 corr 000000000000
+tb_qec: OVERFLOW shot 57: header 0x000000dc39000304
+tb_qec: INVARIANT shot 57: syndrome mismatch: dets 101100000000 corr 000000000000
+tb_qec: OVERFLOW shot 58: header 0x000000e13a000304
+tb_qec: INVARIANT shot 58: syndrome mismatch: dets 001110000000 corr 000000000000
+tb_qec: OVERFLOW shot 59: header 0x000000dd3b000304
+tb_qec: INVARIANT shot 59: syndrome mismatch: dets 001010010000 corr 000000000000
+tb_qec: OVERFLOW shot 60: header 0x000000df3c000304
+tb_qec: INVARIANT shot 60: syndrome mismatch: dets 001000011000 corr 000000000000
+tb_qec: OVERFLOW shot 61: header 0x000000df3d000304
+tb_qec: INVARIANT shot 61: syndrome mismatch: dets 001000001001 corr 000000000000
+tb_qec: OVERFLOW shot 62: header 0x000000e33e000304
+tb_qec: INVARIANT shot 62: syndrome mismatch: dets 011100000000 corr 000000000000
+tb_qec: OVERFLOW shot 63: header 0x000000e13f000304
+tb_qec: INVARIANT shot 63: syndrome mismatch: dets 001101000000 corr 000000000000
+tb_qec: OVERFLOW shot 64: header 0x000000e140000304
+tb_qec: INVARIANT shot 64: syndrome mismatch: dets 001001010000 corr 000000000000
+tb_qec: OVERFLOW shot 65: header 0x000000df41000304
+tb_qec: INVARIANT shot 65: syndrome mismatch: dets 001000010100 corr 000000000000
+tb_qec: OVERFLOW shot 66: header 0x000000e142000304
+tb_qec: INVARIANT shot 66: syndrome mismatch: dets 001000000101 corr 000000000000
+tb_qec: OVERFLOW shot 67: header 0x000000da43000204
+tb_qec: INVARIANT shot 67: syndrome mismatch: dets 011000000000 corr 000000000000
+tb_qec: OVERFLOW shot 68: header 0x000000d844000204
+tb_qec: INVARIANT shot 68: syndrome mismatch: dets 001001000000 corr 000000000000
+tb_qec: OVERFLOW shot 69: header 0x000000d845000204
+tb_qec: INVARIANT shot 69: syndrome mismatch: dets 001001000000 corr 000000000000
+tb_qec: OVERFLOW shot 70: header 0x000000d846000204
+tb_qec: INVARIANT shot 70: syndrome mismatch: dets 001000000100 corr 000000000000
+tb_qec: OVERFLOW shot 71: header 0x000000d847000204
+tb_qec: INVARIANT shot 71: syndrome mismatch: dets 001000000100 corr 000000000000
+tb_qec: OVERFLOW shot 73: header 0x000000d849000204
+tb_qec: INVARIANT shot 73: syndrome mismatch: dets 000000100010 corr 000000000000
+tb_qec: OVERFLOW shot 74: header 0x000000e14a000304
+tb_qec: INVARIANT shot 74: syndrome mismatch: dets 101000100000 corr 000000000000
+tb_qec: OVERFLOW shot 75: header 0x000000dc4b000304
+tb_qec: INVARIANT shot 75: syndrome mismatch: dets 001010100000 corr 000000000000
+tb_qec: OVERFLOW shot 76: header 0x000000dd4c000104
+tb_qec: INVARIANT shot 76: syndrome mismatch: dets 000010000000 corr 000000000000
+tb_qec: OVERFLOW shot 77: header 0x000000df4d000104
+tb_qec: INVARIANT shot 77: syndrome mismatch: dets 000000001000 corr 000000000000
+tb_qec: OVERFLOW shot 78: header 0x000000de4e000304
+tb_qec: INVARIANT shot 78: syndrome mismatch: dets 000000101010 corr 000000000000
+tb_qec: OVERFLOW shot 79: header 0x000000e14f000304
+tb_qec: INVARIANT shot 79: syndrome mismatch: dets 100100100000 corr 000000000000
+tb_qec: OVERFLOW shot 80: header 0x000000de50000304
+tb_qec: INVARIANT shot 80: syndrome mismatch: dets 000110100000 corr 000000000000
+tb_qec: OVERFLOW shot 81: header 0x000000d951000304
+tb_qec: INVARIANT shot 81: syndrome mismatch: dets 000010110000 corr 000000000000
+tb_qec: OVERFLOW shot 82: header 0x000000e152000304
+tb_qec: INVARIANT shot 82: syndrome mismatch: dets 000000111000 corr 000000000000
+tb_qec: OVERFLOW shot 83: header 0x000000df53000304
+tb_qec: INVARIANT shot 83: syndrome mismatch: dets 000000101001 corr 000000000000
+tb_qec: OVERFLOW shot 84: header 0x000000e154000304
+tb_qec: INVARIANT shot 84: syndrome mismatch: dets 010100100000 corr 000000000000
+tb_qec: OVERFLOW shot 85: header 0x000000df55000304
+tb_qec: INVARIANT shot 85: syndrome mismatch: dets 000101100000 corr 000000000000
+tb_qec: OVERFLOW shot 86: header 0x000000e156000304
+tb_qec: INVARIANT shot 86: syndrome mismatch: dets 000001110000 corr 000000000000
+tb_qec: OVERFLOW shot 87: header 0x000000df57000304
+tb_qec: INVARIANT shot 87: syndrome mismatch: dets 000000110100 corr 000000000000
+tb_qec: OVERFLOW shot 88: header 0x000000e158000304
+tb_qec: INVARIANT shot 88: syndrome mismatch: dets 000000100101 corr 000000000000
+tb_qec: OVERFLOW shot 89: header 0x000000d859000204
+tb_qec: INVARIANT shot 89: syndrome mismatch: dets 010000100000 corr 000000000000
+tb_qec: OVERFLOW shot 90: header 0x000000d65a000204
+tb_qec: INVARIANT shot 90: syndrome mismatch: dets 000001100000 corr 000000000000
+tb_qec: OVERFLOW shot 91: header 0x000000d65b000204
+tb_qec: INVARIANT shot 91: syndrome mismatch: dets 000001100000 corr 000000000000
+tb_qec: OVERFLOW shot 92: header 0x000000d85c000204
+tb_qec: INVARIANT shot 92: syndrome mismatch: dets 000000100100 corr 000000000000
+tb_qec: OVERFLOW shot 93: header 0x000000d85d000204
+tb_qec: INVARIANT shot 93: syndrome mismatch: dets 000000100100 corr 000000000000
+tb_qec: OVERFLOW shot 94: header 0x000000d85e000204
+tb_qec: INVARIANT shot 94: syndrome mismatch: dets 000000100010 corr 000000000000
+tb_qec: OVERFLOW shot 95: header 0x000000e15f000304
+tb_qec: INVARIANT shot 95: syndrome mismatch: dets 101000100000 corr 000000000000
+tb_qec: OVERFLOW shot 96: header 0x000000dc60000304
+tb_qec: INVARIANT shot 96: syndrome mismatch: dets 001010100000 corr 000000000000
+tb_qec: OVERFLOW shot 97: header 0x000000dd61000104
+tb_qec: INVARIANT shot 97: syndrome mismatch: dets 000010000000 corr 000000000000
+tb_qec: OVERFLOW shot 98: header 0x000000df62000104
+tb_qec: INVARIANT shot 98: syndrome mismatch: dets 000000001000 corr 000000000000
+tb_qec: OVERFLOW shot 99: header 0x000000de63000304
+tb_qec: INVARIANT shot 99: syndrome mismatch: dets 000000101010 corr 000000000000
+tb_qec: OVERFLOW shot 100: header 0x000000e164000304
+tb_qec: INVARIANT shot 100: syndrome mismatch: dets 100100100000 corr 000000000000
+tb_qec: OVERFLOW shot 101: header 0x000000de65000304
+tb_qec: INVARIANT shot 101: syndrome mismatch: dets 000110100000 corr 000000000000
+tb_qec: OVERFLOW shot 102: header 0x000000d966000304
+tb_qec: INVARIANT shot 102: syndrome mismatch: dets 000010110000 corr 000000000000
+tb_qec: OVERFLOW shot 103: header 0x000000e167000304
+tb_qec: INVARIANT shot 103: syndrome mismatch: dets 000000111000 corr 000000000000
+tb_qec: OVERFLOW shot 104: header 0x000000df68000304
+tb_qec: INVARIANT shot 104: syndrome mismatch: dets 000000101001 corr 000000000000
+tb_qec: OVERFLOW shot 105: header 0x000000e169000304
+tb_qec: INVARIANT shot 105: syndrome mismatch: dets 010100100000 corr 000000000000
+tb_qec: OVERFLOW shot 106: header 0x000000df6a000304
+tb_qec: INVARIANT shot 106: syndrome mismatch: dets 000101100000 corr 000000000000
+tb_qec: OVERFLOW shot 107: header 0x000000e16b000304
+tb_qec: INVARIANT shot 107: syndrome mismatch: dets 000001110000 corr 000000000000
+tb_qec: OVERFLOW shot 108: header 0x000000df6c000304
+tb_qec: INVARIANT shot 108: syndrome mismatch: dets 000000110100 corr 000000000000
+tb_qec: OVERFLOW shot 109: header 0x000000e16d000304
+tb_qec: INVARIANT shot 109: syndrome mismatch: dets 000000100101 corr 000000000000
+tb_qec: OVERFLOW shot 110: header 0x000000d86e000204
+tb_qec: INVARIANT shot 110: syndrome mismatch: dets 010000100000 corr 000000000000
+tb_qec: OVERFLOW shot 111: header 0x000000d66f000204
+tb_qec: INVARIANT shot 111: syndrome mismatch: dets 000001100000 corr 000000000000
+tb_qec: OVERFLOW shot 112: header 0x000000d670000204
+tb_qec: INVARIANT shot 112: syndrome mismatch: dets 000001100000 corr 000000000000
+tb_qec: OVERFLOW shot 113: header 0x000000d871000204
+tb_qec: INVARIANT shot 113: syndrome mismatch: dets 000000100100 corr 000000000000
+tb_qec: OVERFLOW shot 114: header 0x000000d872000204
+tb_qec: INVARIANT shot 114: syndrome mismatch: dets 000000100100 corr 000000000000
+tb_qec: OVERFLOW shot 115: header 0x000000e773000304
+tb_qec: INVARIANT shot 115: syndrome mismatch: dets 101000000010 corr 000000000000
+tb_qec: OVERFLOW shot 116: header 0x000000e474000304
+tb_qec: INVARIANT shot 116: syndrome mismatch: dets 001010000010 corr 000000000000
+tb_qec: OVERFLOW shot 117: header 0x000000e175000304
+tb_qec: INVARIANT shot 117: syndrome mismatch: dets 000010100010 corr 000000000000
+tb_qec: OVERFLOW shot 118: header 0x000000de76000304
+tb_qec: INVARIANT shot 118: syndrome mismatch: dets 000000101010 corr 000000000000
+tb_qec: OVERFLOW shot 119: header 0x000000df77000104
+tb_qec: INVARIANT shot 119: syndrome mismatch: dets 000000001000 corr 000000000000
+tb_qec: OVERFLOW shot 120: header 0x000000e578000304
+tb_qec: INVARIANT shot 120: syndrome mismatch: dets 100100000010 corr 000000000000
+tb_qec: OVERFLOW shot 121: header 0x000000e279000304
+tb_qec: INVARIANT shot 121: syndrome mismatch: dets 000110000010 corr 000000000000
+tb_qec: OVERFLOW shot 122: header 0x000000e17a000304
+tb_qec: INVARIANT shot 122: syndrome mismatch: dets 000010010010 corr 000000000000
+tb_qec: OVERFLOW shot 123: header 0x000000e07b000304
+tb_qec: INVARIANT shot 123: syndrome mismatch: dets 000000011010 corr 000000000000
+tb_qec: OVERFLOW shot 124: header 0x000000dd7c000304
+tb_qec: INVARIANT shot 124: syndrome mismatch: dets 000000001011 corr 000000000000
+tb_qec: OVERFLOW shot 125: header 0x000000e57d000304
+tb_qec: INVARIANT shot 125: syndrome mismatch: dets 010100000010 corr 000000000000
+tb_qec: OVERFLOW shot 126: header 0x000000e47e000304
+tb_qec: INVARIANT shot 126: syndrome mismatch: dets 000101000010 corr 000000000000
+tb_qec: OVERFLOW shot 127: header 0x000000e17f000304
+tb_qec: INVARIANT shot 127: syndrome mismatch: dets 000001010010 corr 000000000000
+tb_qec: OVERFLOW shot 128: header 0x000000e180000304
+tb_qec: INVARIANT shot 128: syndrome mismatch: dets 000000010110 corr 000000000000
+tb_qec: OVERFLOW shot 129: header 0x000000e581000304
+tb_qec: INVARIANT shot 129: syndrome mismatch: dets 000000000111 corr 000000000000
+tb_qec: OVERFLOW shot 130: header 0x000000d882000204
+tb_qec: INVARIANT shot 130: syndrome mismatch: dets 010000000010 corr 000000000000
+tb_qec: OVERFLOW shot 131: header 0x000000d883000204
+tb_qec: INVARIANT shot 131: syndrome mismatch: dets 000001000010 corr 000000000000
+tb_qec: OVERFLOW shot 132: header 0x000000d884000204
+tb_qec: INVARIANT shot 132: syndrome mismatch: dets 000001000010 corr 000000000000
+tb_qec: OVERFLOW shot 133: header 0x000000da85000204
+tb_qec: INVARIANT shot 133: syndrome mismatch: dets 000000000110 corr 000000000000
+tb_qec: OVERFLOW shot 134: header 0x000000da86000204
+tb_qec: INVARIANT shot 134: syndrome mismatch: dets 000000000110 corr 000000000000
+tb_qec: OVERFLOW shot 139: header 0x000000dc8b000204
+tb_qec: INVARIANT shot 139: syndrome mismatch: dets 001100000000 corr 000000000000
+tb_qec: OVERFLOW shot 149: header 0x000000e295000304
+tb_qec: INVARIANT shot 149: syndrome mismatch: dets 111000000000 corr 000000000000
+tb_qec: OVERFLOW shot 150: header 0x000000df96000304
+tb_qec: INVARIANT shot 150: syndrome mismatch: dets 101001000000 corr 000000000000
+tb_qec: OVERFLOW shot 151: header 0x000000df97000304
+tb_qec: INVARIANT shot 151: syndrome mismatch: dets 101001000000 corr 000000000000
+tb_qec: OVERFLOW shot 152: header 0x000000e498000304
+tb_qec: INVARIANT shot 152: syndrome mismatch: dets 101000000100 corr 000000000000
+tb_qec: OVERFLOW shot 153: header 0x000000e499000304
+tb_qec: INVARIANT shot 153: syndrome mismatch: dets 101000000100 corr 000000000000
+tb_qec: OVERFLOW shot 154: header 0x000000d89a000204
+tb_qec: INVARIANT shot 154: syndrome mismatch: dets 001000100000 corr 000000000000
+tb_qec: OVERFLOW shot 158: header 0x000000dc9e000204
+tb_qec: INVARIANT shot 158: syndrome mismatch: dets 001100000000 corr 000000000000
+tb_qec: OVERFLOW shot 159: header 0x000000d99f000204
+tb_qec: INVARIANT shot 159: syndrome mismatch: dets 001000010000 corr 000000000000
+tb_qec: OVERFLOW shot 167: header 0x000000e2a7000304
+tb_qec: INVARIANT shot 167: syndrome mismatch: dets 011010000000 corr 000000000000
+tb_qec: OVERFLOW shot 168: header 0x000000e1a8000304
+tb_qec: INVARIANT shot 168: syndrome mismatch: dets 001011000000 corr 000000000000
+tb_qec: OVERFLOW shot 169: header 0x000000e1a9000304
+tb_qec: INVARIANT shot 169: syndrome mismatch: dets 001011000000 corr 000000000000
+tb_qec: OVERFLOW shot 170: header 0x000000e1aa000304
+tb_qec: INVARIANT shot 170: syndrome mismatch: dets 001010000100 corr 000000000000
+tb_qec: OVERFLOW shot 171: header 0x000000e1ab000304
+tb_qec: INVARIANT shot 171: syndrome mismatch: dets 001010000100 corr 000000000000
+tb_qec: OVERFLOW shot 175: header 0x000000daaf000204
+tb_qec: INVARIANT shot 175: syndrome mismatch: dets 000100100000 corr 000000000000
+tb_qec: OVERFLOW shot 176: header 0x000000dab0000204
+tb_qec: INVARIANT shot 176: syndrome mismatch: dets 000000110000 corr 000000000000
+tb_qec: OVERFLOW shot 184: header 0x000000deb8000304
+tb_qec: INVARIANT shot 184: syndrome mismatch: dets 010010100000 corr 000000000000
+tb_qec: OVERFLOW shot 185: header 0x000000dfb9000304
+tb_qec: INVARIANT shot 185: syndrome mismatch: dets 000011100000 corr 000000000000
+tb_qec: OVERFLOW shot 186: header 0x000000dfba000304
+tb_qec: INVARIANT shot 186: syndrome mismatch: dets 000011100000 corr 000000000000
+tb_qec: OVERFLOW shot 187: header 0x000000dfbb000304
+tb_qec: INVARIANT shot 187: syndrome mismatch: dets 000010100100 corr 000000000000
+tb_qec: OVERFLOW shot 188: header 0x000000dfbc000304
+tb_qec: INVARIANT shot 188: syndrome mismatch: dets 000010100100 corr 000000000000
+tb_qec: OVERFLOW shot 189: header 0x000000d8bd000204
+tb_qec: INVARIANT shot 189: syndrome mismatch: dets 000000100010 corr 000000000000
+tb_qec: OVERFLOW shot 193: header 0x000000dac1000204
+tb_qec: INVARIANT shot 193: syndrome mismatch: dets 000000110000 corr 000000000000
+tb_qec: OVERFLOW shot 194: header 0x000000d9c2000204
+tb_qec: INVARIANT shot 194: syndrome mismatch: dets 000000100001 corr 000000000000
+tb_qec: OVERFLOW shot 200: header 0x000000e0c8000304
+tb_qec: INVARIANT shot 200: syndrome mismatch: dets 010000101000 corr 000000000000
+tb_qec: OVERFLOW shot 201: header 0x000000e1c9000304
+tb_qec: INVARIANT shot 201: syndrome mismatch: dets 000001101000 corr 000000000000
+tb_qec: OVERFLOW shot 202: header 0x000000e1ca000304
+tb_qec: INVARIANT shot 202: syndrome mismatch: dets 000001101000 corr 000000000000
+tb_qec: OVERFLOW shot 203: header 0x000000e3cb000304
+tb_qec: INVARIANT shot 203: syndrome mismatch: dets 000000101100 corr 000000000000
+tb_qec: OVERFLOW shot 204: header 0x000000e3cc000304
+tb_qec: INVARIANT shot 204: syndrome mismatch: dets 000000101100 corr 000000000000
+tb_qec: OVERFLOW shot 208: header 0x000000dad0000204
+tb_qec: INVARIANT shot 208: syndrome mismatch: dets 000000010010 corr 000000000000
+tb_qec: OVERFLOW shot 209: header 0x000000ded1000204
+tb_qec: INVARIANT shot 209: syndrome mismatch: dets 000000000011 corr 000000000000
+tb_qec: OVERFLOW shot 215: header 0x000000e0d7000304
+tb_qec: INVARIANT shot 215: syndrome mismatch: dets 010000001010 corr 000000000000
+tb_qec: OVERFLOW shot 216: header 0x000000dfd8000304
+tb_qec: INVARIANT shot 216: syndrome mismatch: dets 000001001010 corr 000000000000
+tb_qec: OVERFLOW shot 217: header 0x000000dfd9000304
+tb_qec: INVARIANT shot 217: syndrome mismatch: dets 000001001010 corr 000000000000
+tb_qec: OVERFLOW shot 218: header 0x000000e1da000304
+tb_qec: INVARIANT shot 218: syndrome mismatch: dets 000000001110 corr 000000000000
+tb_qec: OVERFLOW shot 219: header 0x000000e1db000304
+tb_qec: INVARIANT shot 219: syndrome mismatch: dets 000000001110 corr 000000000000
+tb_qec: OVERFLOW shot 224: header 0x000000dee0000204
+tb_qec: INVARIANT shot 224: syndrome mismatch: dets 110000000000 corr 000000000000
+tb_qec: OVERFLOW shot 225: header 0x000000dae1000204
+tb_qec: INVARIANT shot 225: syndrome mismatch: dets 100001000000 corr 000000000000
+tb_qec: OVERFLOW shot 229: header 0x000000e3e5000304
+tb_qec: INVARIANT shot 229: syndrome mismatch: dets 110100000000 corr 000000000000
+tb_qec: OVERFLOW shot 230: header 0x000000e0e6000304
+tb_qec: INVARIANT shot 230: syndrome mismatch: dets 100101000000 corr 000000000000
+tb_qec: OVERFLOW shot 231: header 0x000000e0e7000304
+tb_qec: INVARIANT shot 231: syndrome mismatch: dets 100101000000 corr 000000000000
+tb_qec: OVERFLOW shot 232: header 0x000000e2e8000304
+tb_qec: INVARIANT shot 232: syndrome mismatch: dets 100100000100 corr 000000000000
+tb_qec: OVERFLOW shot 233: header 0x000000e2e9000304
+tb_qec: INVARIANT shot 233: syndrome mismatch: dets 100100000100 corr 000000000000
+tb_qec: OVERFLOW shot 237: header 0x000000d9ed000204
+tb_qec: INVARIANT shot 237: syndrome mismatch: dets 010010000000 corr 000000000000
+tb_qec: OVERFLOW shot 238: header 0x000000daee000204
+tb_qec: INVARIANT shot 238: syndrome mismatch: dets 000011000000 corr 000000000000
+tb_qec: OVERFLOW shot 242: header 0x000000e0f2000304
+tb_qec: INVARIANT shot 242: syndrome mismatch: dets 010110000000 corr 000000000000
+tb_qec: OVERFLOW shot 243: header 0x000000dbf3000304
+tb_qec: INVARIANT shot 243: syndrome mismatch: dets 000111000000 corr 000000000000
+tb_qec: OVERFLOW shot 244: header 0x000000dbf4000304
+tb_qec: INVARIANT shot 244: syndrome mismatch: dets 000111000000 corr 000000000000
+tb_qec: OVERFLOW shot 245: header 0x000000e1f5000304
+tb_qec: INVARIANT shot 245: syndrome mismatch: dets 000110000100 corr 000000000000
+tb_qec: OVERFLOW shot 246: header 0x000000e1f6000304
+tb_qec: INVARIANT shot 246: syndrome mismatch: dets 000110000100 corr 000000000000
+tb_qec: OVERFLOW shot 251: header 0x000000dafb000204
+tb_qec: INVARIANT shot 251: syndrome mismatch: dets 000011000000 corr 000000000000
+tb_qec: OVERFLOW shot 252: header 0x000000dafc000204
+tb_qec: INVARIANT shot 252: syndrome mismatch: dets 000010000100 corr 000000000000
+tb_qec: OVERFLOW shot 254: header 0x000000defe000304
+tb_qec: INVARIANT shot 254: syndrome mismatch: dets 010010010000 corr 000000000000
+tb_qec: OVERFLOW shot 255: header 0x000000dfff000304
+tb_qec: INVARIANT shot 255: syndrome mismatch: dets 000011010000 corr 000000000000
+tb_qec: OVERFLOW shot 256: header 0x000000df00000304
+tb_qec: INVARIANT shot 256: syndrome mismatch: dets 000011010000 corr 000000000000
+tb_qec: OVERFLOW shot 257: header 0x000000de01000304
+tb_qec: INVARIANT shot 257: syndrome mismatch: dets 000010010100 corr 000000000000
+tb_qec: OVERFLOW shot 258: header 0x000000de02000304
+tb_qec: INVARIANT shot 258: syndrome mismatch: dets 000010010100 corr 000000000000
+tb_qec: OVERFLOW shot 262: header 0x000000d906000204
+tb_qec: INVARIANT shot 262: syndrome mismatch: dets 000001001000 corr 000000000000
+tb_qec: OVERFLOW shot 263: header 0x000000dc07000204
+tb_qec: INVARIANT shot 263: syndrome mismatch: dets 000000001100 corr 000000000000
+tb_qec: OVERFLOW shot 265: header 0x000000de09000304
+tb_qec: INVARIANT shot 265: syndrome mismatch: dets 010000011000 corr 000000000000
+tb_qec: OVERFLOW shot 266: header 0x000000de0a000304
+tb_qec: INVARIANT shot 266: syndrome mismatch: dets 000001011000 corr 000000000000
+tb_qec: OVERFLOW shot 267: header 0x000000de0b000304
+tb_qec: INVARIANT shot 267: syndrome mismatch: dets 000001011000 corr 000000000000
+tb_qec: OVERFLOW shot 268: header 0x000000db0c000304
+tb_qec: INVARIANT shot 268: syndrome mismatch: dets 000000011100 corr 000000000000
+tb_qec: OVERFLOW shot 269: header 0x000000db0d000304
+tb_qec: INVARIANT shot 269: syndrome mismatch: dets 000000011100 corr 000000000000
+tb_qec: OVERFLOW shot 274: header 0x000000dc12000204
+tb_qec: INVARIANT shot 274: syndrome mismatch: dets 000000001100 corr 000000000000
+tb_qec: OVERFLOW shot 275: header 0x000000e013000304
+tb_qec: INVARIANT shot 275: syndrome mismatch: dets 010000001001 corr 000000000000
+tb_qec: OVERFLOW shot 276: header 0x000000df14000304
+tb_qec: INVARIANT shot 276: syndrome mismatch: dets 000001001001 corr 000000000000
+tb_qec: OVERFLOW shot 277: header 0x000000df15000304
+tb_qec: INVARIANT shot 277: syndrome mismatch: dets 000001001001 corr 000000000000
+tb_qec: OVERFLOW shot 278: header 0x000000e316000304
+tb_qec: INVARIANT shot 278: syndrome mismatch: dets 000000001101 corr 000000000000
+tb_qec: OVERFLOW shot 279: header 0x000000e317000304
+tb_qec: INVARIANT shot 279: syndrome mismatch: dets 000000001101 corr 000000000000
+tb_qec: OVERFLOW shot 280: header 0x000000d718000204
+tb_qec: INVARIANT shot 280: syndrome mismatch: dets 010001000000 corr 000000000000
+tb_qec: OVERFLOW shot 284: header 0x000000de1c000104
+tb_qec: INVARIANT shot 284: syndrome mismatch: dets 000100000000 corr 000000000000
+tb_qec: OVERFLOW shot 285: header 0x000000df1d000304
+tb_qec: INVARIANT shot 285: syndrome mismatch: dets 010101000000 corr 000000000000
+tb_qec: OVERFLOW shot 286: header 0x000000df1e000304
+tb_qec: INVARIANT shot 286: syndrome mismatch: dets 010101000000 corr 000000000000
+tb_qec: OVERFLOW shot 287: header 0x000000e21f000304
+tb_qec: INVARIANT shot 287: syndrome mismatch: dets 010100000100 corr 000000000000
+tb_qec: OVERFLOW shot 288: header 0x000000e220000304
+tb_qec: INVARIANT shot 288: syndrome mismatch: dets 010100000100 corr 000000000000
+tb_qec: OVERFLOW shot 292: header 0x000000df24000304
+tb_qec: INVARIANT shot 292: syndrome mismatch: dets 010101000000 corr 000000000000
+tb_qec: OVERFLOW shot 293: header 0x000000de25000104
+tb_qec: INVARIANT shot 293: syndrome mismatch: dets 000100000000 corr 000000000000
+tb_qec: OVERFLOW shot 294: header 0x000000de26000104
+tb_qec: INVARIANT shot 294: syndrome mismatch: dets 000100000000 corr 000000000000
+tb_qec: OVERFLOW shot 295: header 0x000000e127000304
+tb_qec: INVARIANT shot 295: syndrome mismatch: dets 000101000100 corr 000000000000
+tb_qec: OVERFLOW shot 296: header 0x000000e128000304
+tb_qec: INVARIANT shot 296: syndrome mismatch: dets 000101000100 corr 000000000000
+tb_qec: OVERFLOW shot 297: header 0x000000d829000204
+tb_qec: INVARIANT shot 297: syndrome mismatch: dets 000001000100 corr 000000000000
+tb_qec: OVERFLOW shot 299: header 0x000000de2b000304
+tb_qec: INVARIANT shot 299: syndrome mismatch: dets 010001010000 corr 000000000000
+tb_qec: OVERFLOW shot 300: header 0x000000dd2c000104
+tb_qec: INVARIANT shot 300: syndrome mismatch: dets 000000010000 corr 000000000000
+tb_qec: OVERFLOW shot 301: header 0x000000dd2d000104
+tb_qec: INVARIANT shot 301: syndrome mismatch: dets 000000010000 corr 000000000000
+tb_qec: OVERFLOW shot 302: header 0x000000dd2e000304
+tb_qec: INVARIANT shot 302: syndrome mismatch: dets 000001010100 corr 000000000000
+tb_qec: OVERFLOW shot 303: header 0x000000dd2f000304
+tb_qec: INVARIANT shot 303: syndrome mismatch: dets 000001010100 corr 000000000000
+tb_qec: OVERFLOW shot 305: header 0x000000e031000304
+tb_qec: INVARIANT shot 305: syndrome mismatch: dets 010000010100 corr 000000000000
+tb_qec: OVERFLOW shot 306: header 0x000000dd32000304
+tb_qec: INVARIANT shot 306: syndrome mismatch: dets 000001010100 corr 000000000000
+tb_qec: OVERFLOW shot 307: header 0x000000dd33000304
+tb_qec: INVARIANT shot 307: syndrome mismatch: dets 000001010100 corr 000000000000
+tb_qec: OVERFLOW shot 308: header 0x000000dd34000104
+tb_qec: INVARIANT shot 308: syndrome mismatch: dets 000000010000 corr 000000000000
+tb_qec: OVERFLOW shot 309: header 0x000000dd35000104
+tb_qec: INVARIANT shot 309: syndrome mismatch: dets 000000010000 corr 000000000000
+tb_qec: OVERFLOW shot 310: header 0x000000e236000304
+tb_qec: INVARIANT shot 310: syndrome mismatch: dets 010000000101 corr 000000000000
+tb_qec: OVERFLOW shot 311: header 0x000000df37000304
+tb_qec: INVARIANT shot 311: syndrome mismatch: dets 000001000101 corr 000000000000
+tb_qec: OVERFLOW shot 312: header 0x000000df38000304
+tb_qec: INVARIANT shot 312: syndrome mismatch: dets 000001000101 corr 000000000000
+tb_qec: OVERFLOW shot 313: header 0x000000e139000104
+tb_qec: INVARIANT shot 313: syndrome mismatch: dets 000000000001 corr 000000000000
+tb_qec: OVERFLOW shot 314: header 0x000000e13a000104
+tb_qec: INVARIANT shot 314: syndrome mismatch: dets 000000000001 corr 000000000000
+tb_qec: OVERFLOW shot 315: header 0x000000d73b000204
+tb_qec: INVARIANT shot 315: syndrome mismatch: dets 010001000000 corr 000000000000
+tb_qec: OVERFLOW shot 316: header 0x000000d73c000204
+tb_qec: INVARIANT shot 316: syndrome mismatch: dets 010001000000 corr 000000000000
+tb_qec: OVERFLOW shot 317: header 0x000000d83d000204
+tb_qec: INVARIANT shot 317: syndrome mismatch: dets 010000000100 corr 000000000000
+tb_qec: OVERFLOW shot 318: header 0x000000d83e000204
+tb_qec: INVARIANT shot 318: syndrome mismatch: dets 010000000100 corr 000000000000
+tb_qec: OVERFLOW shot 320: header 0x000000d840000204
+tb_qec: INVARIANT shot 320: syndrome mismatch: dets 000001000100 corr 000000000000
+tb_qec: OVERFLOW shot 321: header 0x000000d841000204
+tb_qec: INVARIANT shot 321: syndrome mismatch: dets 000001000100 corr 000000000000
+tb_qec: OVERFLOW shot 322: header 0x000000d842000204
+tb_qec: INVARIANT shot 322: syndrome mismatch: dets 000001000100 corr 000000000000
+tb_qec: OVERFLOW shot 323: header 0x000000d843000204
+tb_qec: INVARIANT shot 323: syndrome mismatch: dets 000001000100 corr 000000000000
+ID 0x51454344
+done 325 shot(s), 223 invariant failure(s), 0 LEN_ERR, 223 OVERFLOW, 0 counter mismatch(es), 53035 cycles simulated
+(exit 3)
+$ check_faults.py --pred d5_r1_xfaults2.rtl.pred.01 --obs d5_r1_xfaults2.obs.01
+FAULTS shots=325 logical_fail=105
+LOGICAL_FAIL shot 0 pred 0 actual 1
+LOGICAL_FAIL shot 1 pred 0 actual 1
+LOGICAL_FAIL shot 2 pred 0 actual 1
+LOGICAL_FAIL shot 3 pred 0 actual 1
+LOGICAL_FAIL shot 4 pred 0 actual 1
+LOGICAL_FAIL shot 29 pred 0 actual 1
+LOGICAL_FAIL shot 30 pred 0 actual 1
+LOGICAL_FAIL shot 31 pred 0 actual 1
+LOGICAL_FAIL shot 32 pred 0 actual 1
+LOGICAL_FAIL shot 33 pred 0 actual 1
+LOGICAL_FAIL shot 34 pred 0 actual 1
+LOGICAL_FAIL shot 35 pred 0 actual 1
+LOGICAL_FAIL shot 36 pred 0 actual 1
+LOGICAL_FAIL shot 37 pred 0 actual 1
+LOGICAL_FAIL shot 38 pred 0 actual 1
+LOGICAL_FAIL shot 39 pred 0 actual 1
+LOGICAL_FAIL shot 40 pred 0 actual 1
+LOGICAL_FAIL shot 41 pred 0 actual 1
+LOGICAL_FAIL shot 42 pred 0 actual 1
+LOGICAL_FAIL shot 43 pred 0 actual 1
+(exit 1)

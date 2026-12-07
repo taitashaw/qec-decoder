@@ -1,0 +1,29 @@
+# Mutant tie_lt_le regression shots, RTL vs model: rtl/qec_pe.sv line 39, 'nb_cid[k] < best_cid' to 'nb_cid[k] <= best_cid'. Scratch copy, 2026-11-23 08:27 PST
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+tb_qec: FATAL: result timeout (cycle 1000139)
+ID 0x51454344
+(exit 2)
+$ model/qec_model.py --graph d3_r1.edges --dets d3_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=1236 overflows=0 events=5457
+(exit 0)
+$ model/compare.py rtl model --graph d3_r1.edges --dets d3_r1_p0500_s1.dets.b8
+ERROR shot counts differ: A 7, B 10000
+ERROR invariant A: shot counts differ: dets 10000 corr 7 pred 7
+INVARIANT A fail=? B fail=0
+MISMATCH: 7 shots, 0 fail
+(exit 1)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+tb_qec: FATAL: result timeout (cycle 1000055)
+ID 0x51454344
+(exit 2)
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=1958 overflows=0 events=17621
+(exit 0)
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_p0500_s1.dets.b8
+ERROR shot counts differ: A 1, B 10000
+ERROR invariant A: shot counts differ: dets 10000 corr 1 pred 1
+INVARIANT A fail=? B fail=0
+MISMATCH: 1 shots, 0 fail
+(exit 1)

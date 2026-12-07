@@ -1,0 +1,20 @@
+# Mutant tie_lt_le: rtl/qec_pe.sv line 39, 'nb_cid[k] < best_cid' to 'nb_cid[k] <= best_cid'. Scratch copy, 2026-11-23 08:27 PST
+testbench d3_r1_p0500_s1: tb_qec: FATAL: result timeout (cycle 1000139), 7 shot(s) out (exit 2)
+compare d3_r1_p0500_s1: MISMATCH: 7 shots, 0 fail; INVARIANT A fail=? B fail=0
+testbench d5_r1_p0500_s1: tb_qec: FATAL: result timeout (cycle 1000055), 1 shot(s) out (exit 2)
+compare d5_r1_p0500_s1: MISMATCH: 1 shots, 0 fail; INVARIANT A fail=? B fail=0
+testbench d3_r1_xall: tb_qec: FATAL: result timeout (cycle 1000084), 2 shot(s) out (exit 2)
+compare d3_r1_xall: MISMATCH: 2 shots, 0 fail; INVARIANT A fail=? B fail=0
+selftest: TOTAL 21: 12 pass, 9 fail (exit 1)
+testbench d3_r1_xfaults1: tb_qec: FATAL: result timeout (cycle 1000044), 0 shot(s) out (exit 2)
+faults d3_r1: check_faults.py: build/mutant/tie_lt_le/run/d3_r1_xfaults1.rtl.pred.01 has 0 shots, build/mutant/tie_lt_le/run/d3_r1_xfaults1.obs.01 has 9 (exit 1)
+testbench d5_r1_xfaults2: tb_qec: FATAL: result timeout (cycle 1000044), 0 shot(s) out (exit 2)
+faults d5_r1: check_faults.py: build/mutant/tie_lt_le/run/d5_r1_xfaults2.rtl.pred.01 has 0 shots, build/mutant/tie_lt_le/run/d5_r1_xfaults2.obs.01 has 325 (exit 1)
+compare catch d3_r1_p0500_s1: RTL gave no result for shot 7 (model decoded 10000)
+compare catch d5_r1_p0500_s1: RTL gave no result for shot 1 (model decoded 10000)
+compare catch d3_r1_xall: RTL gave no result for shot 2 (model decoded 16)
+CAUGHT_BY compare: yes
+CAUGHT_BY invariant: no
+CAUGHT_BY selftest: yes
+CAUGHT_BY faults: yes
+MUTANT CAUGHT

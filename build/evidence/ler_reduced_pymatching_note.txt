@@ -1,0 +1,30 @@
+ler_reduced.csv pymatching rows, regenerated (23 Nov 2026, PST). Commit hashes below name the unpublished development history.
+
+The 10 pymatching rows of build/evidence/ler_reduced.csv were regenerated at commit 60254e8520d7
+with tools/baseline.py matching_for, which builds the PyMatching graph from graph_edges per SPEC 3.10.
+The model and verilator rows are the earlier rows from 235dd6d0c979 and are unchanged. The
+pymatching lines of paired_cpu_reduced.txt were updated to match.
+
+Command:
+.venv/bin/python tools/collect.py --points build/evidence/points_reduced.json --decoders pymatching --jobs 8 --shots-dir build/reduced/shots --results-dir build/reduced/results
+
+The shot files are the same as those of the earlier run: the 7 rows that do not touch a tie are identical
+in every count column.
+
+Changed rows (old DEM graph build, new SPEC 3.10 build):
+phen d5_r5 p 0.02: 811 errors, 810 errors
+phen d7_r7 p 0.02: 564 errors, 563 errors
+phen d9_r9 p 0.02: 401 errors, 400 errors
+
+Cause: each point has exactly one shot where the two builds predict differently. On each, both
+matchings have the same weight, so both are minimum weight. The two graphs are equal edge for edge
+(tools/tests/test_baseline.py test_spec_graph_equals_dem_graph). They differ only in edge insertion
+order and u/v orientation, and PyMatching breaks equal-weight ties by that order.
+
+shot index, obs, SPEC 3.10 prediction, DEM prediction, matching weight (both builds)
+d5_r5_p0200_s101 shot 15511: obs 0, pred 0, pred 1, 21.965460332446636
+d7_r7_p0200_s101 shot 8345: obs 0, pred 0, pred 1, 64.08275288355496
+d9_r9_p0200_s101 shot 8560: obs 0, pred 0, pred 1, 106.89277616277185
+
+Tests: tools/tests/test_baseline.py test_reduced_pymatching_rows_reproduce (all 10 rows come back
+from the code at this head) and test_reduced_phen_tie_shots (the three tie shots above).

@@ -1,0 +1,25 @@
+# Mutant noop hand self-tests: rtl/qec_pe.sv line 39, 'nb_cid[k] < best_cid' to 'nb_cid[k] < best_cid /* noop */'. Scratch copy, 2026-12-05 06:57 PST
+$ sim/selftest/check_selftests.py --randreset (mutant RTL)
+PASS [default] t00_empty: corr [] pred 0
+PASS [default] t01_bulk: corr [4] pred 0
+PASS [default] t02_boundary: corr [2] pred 1
+PASS [default] t03_chain: corr [0, 5] pred 1
+PASS [default] t04_tie: corr [0] pred 1
+PASS [default] t05_meas: corr [22] pred 0
+PASS [default] t06_meas_first: corr [12] pred 0
+PASS [randreset] t00_empty: corr [] pred 0
+PASS [randreset] t01_bulk: corr [4] pred 0
+PASS [randreset] t02_boundary: corr [2] pred 1
+PASS [randreset] t03_chain: corr [0, 5] pred 1
+PASS [randreset] t04_tie: corr [0] pred 1
+PASS [randreset] t05_meas: corr [22] pred 0
+PASS [randreset] t06_meas_first: corr [12] pred 0
+PASS [axi-stagger] t00_empty: corr [] pred 0
+PASS [axi-stagger] t01_bulk: corr [4] pred 0
+PASS [axi-stagger] t02_boundary: corr [2] pred 1
+PASS [axi-stagger] t03_chain: corr [0, 5] pred 1
+PASS [axi-stagger] t04_tie: corr [0] pred 1
+PASS [axi-stagger] t05_meas: corr [22] pred 0
+PASS [axi-stagger] t06_meas_first: corr [12] pred 0
+TOTAL 21: 21 pass, 0 fail
+(exit 0)

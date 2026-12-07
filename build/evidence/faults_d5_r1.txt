@@ -1,0 +1,18 @@
+# Distance fault check d=5 rounds=1: every set of 1 to W=2 edges, RTL vs model and vs true observable, run 2026-11-23 17:41 PST
+$ make_exhaustive.py --graph d5_r1.edges --mode faults --max-weight 2
+EXHAUSTIVE d=5 rounds=1 mode=faults max_weight=2 nedge=25 shots=325 obs_ones=105
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1) d5_r1_xfaults2.dets.b8
+ID 0x51454344
+done 325 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 10822 cycles simulated
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_xfaults2.dets.b8
+MODEL shots=325 pred_ones=105 overflows=0 events=896
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_xfaults2.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 325 shots, 0 fail
+$ sim/hdr_check.py rtl model
+HDR d5_r1_xfaults2.rtl MATCH: 325 shots, 0 fail
+COUNTERS d5_r1_xfaults2.rtl MATCH
+$ check_faults.py --pred d5_r1_xfaults2.rtl.pred.01 --obs d5_r1_xfaults2.obs.01
+FAULTS shots=325 logical_fail=0
+$ check_faults.py --pred d5_r1_xfaults2.model.pred.01 --obs d5_r1_xfaults2.obs.01
+FAULTS shots=325 logical_fail=0

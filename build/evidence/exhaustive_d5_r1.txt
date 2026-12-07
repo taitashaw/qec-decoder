@@ -1,0 +1,14 @@
+# Exhaustive syndrome sweep d=5 rounds=1 (every detection-event vector), RTL vs model, run 2026-11-23 17:40 PST
+$ make_exhaustive.py --graph d5_r1.edges --mode all
+EXHAUSTIVE d=5 rounds=1 mode=all nzdet=12 shots=4096
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1) d5_r1_xall.dets.b8
+ID 0x51454344
+done 4096 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 164041 cycles simulated
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_xall.dets.b8
+MODEL shots=4096 pred_ones=1685 overflows=0 events=24576
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_xall.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 4096 shots, 0 fail
+$ sim/hdr_check.py rtl model
+HDR d5_r1_xall.rtl MATCH: 4096 shots, 0 fail
+COUNTERS d5_r1_xall.rtl MATCH

@@ -1,0 +1,12 @@
+# Mutation: rtl/qec_core.sv line 64, 'assign nb_odd[k] = 1'b0;' to 'assign nb_odd[k] = 1'b1;'. Scratch copy, 2026-12-05 06:57 PST
+--- rtl/qec_core.sv
++++ build/mutant/b_grows/rtl/qec_core.sv
+@@ -61,7 +61,7 @@
+         localparam int W = (edge_u(E) == v) ? edge_v(E) : edge_u(E);   // the other endpoint
+         assign nb_full[k] = e_full[E];
+         if (W == BND) begin : g_bnd
+-          assign nb_cid[k] = '0;  assign nb_odd[k] = 1'b0; assign nb_child[k] = 1'b0;
++          assign nb_cid[k] = '0;  assign nb_odd[k] = 1'b1; assign nb_child[k] = 1'b0;
+           assign nb_st_odd[k] = 1'b0;
+         end else begin : g_vert
+           // port of E at W: W is edge_v(E) when v is edge_u(E), else edge_u(E)

@@ -1,0 +1,145 @@
+# Mutant tie_hi_port regression shots, RTL vs model: rtl/qec_pe.sv line 38, 'for (int k = 0; k < MAXDEG; k++)' to 'for (int k = MAXDEG - 1; k >= 0; k--)'. Scratch copy, 2026-12-05 06:58 PST
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 175506 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d3_r1.edges --dets d3_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=1236 overflows=0 events=5457
+(exit 0)
+$ model/compare.py rtl model --graph d3_r1.edges --dets d3_r1_p0500_s1.dets.b8
+FAIL shot 7 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 13 corr_diff_edges=[0, 1, 7, 8] pred A=1 B=1
+FAIL shot 15 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 17 corr_diff_edges=[7, 8] pred A=0 B=0
+FAIL shot 34 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 35 corr_diff_edges=[7, 8] pred A=0 B=0
+FAIL shot 36 corr_diff_edges=[7, 8] pred A=0 B=0
+FAIL shot 46 corr_diff_edges=[7, 8] pred A=0 B=0
+FAIL shot 52 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 55 corr_diff_edges=[0, 1, 7, 8] pred A=0 B=0
+FAIL shot 58 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 61 corr_diff_edges=[7, 8] pred A=0 B=0
+FAIL shot 76 corr_diff_edges=[0, 1, 7, 8] pred A=1 B=1
+FAIL shot 80 corr_diff_edges=[0, 1, 7, 8] pred A=1 B=1
+FAIL shot 81 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 88 corr_diff_edges=[7, 8] pred A=0 B=0
+FAIL shot 91 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 97 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 109 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 112 corr_diff_edges=[7, 8] pred A=0 B=0
+INVARIANT A fail=0 B fail=0
+MISMATCH: 10000 shots, 1739 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d3_r1_p0500_s1
+HDR d3_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r1_p0500_s1 MATCH
+(exit 0)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 256233 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=1958 overflows=0 events=17621
+(exit 0)
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_p0500_s1.dets.b8
+FAIL shot 1 corr_diff_edges=[2, 3] pred A=1 B=1
+FAIL shot 6 corr_diff_edges=[15, 16, 20, 22] pred A=0 B=0
+FAIL shot 7 corr_diff_edges=[0, 1, 2, 3] pred A=0 B=0
+FAIL shot 10 corr_diff_edges=[5, 6, 10, 11] pred A=0 B=0
+FAIL shot 12 corr_diff_edges=[0, 1, 7, 8, 12, 13] pred A=1 B=1
+FAIL shot 13 corr_diff_edges=[2, 3, 7, 8, 12, 13] pred A=1 B=1
+FAIL shot 19 corr_diff_edges=[23, 24] pred A=0 B=0
+FAIL shot 21 corr_diff_edges=[21, 22] pred A=0 B=0
+FAIL shot 22 corr_diff_edges=[21, 22] pred A=0 B=0
+FAIL shot 24 corr_diff_edges=[0, 1, 5, 6, 10, 11] pred A=1 B=1
+FAIL shot 25 corr_diff_edges=[23, 24] pred A=0 B=0
+FAIL shot 27 corr_diff_edges=[0, 1, 5, 6, 10, 11] pred A=1 B=1
+FAIL shot 31 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 35 corr_diff_edges=[15, 16, 20, 21] pred A=0 B=0
+FAIL shot 38 corr_diff_edges=[0, 1, 2, 3] pred A=0 B=0
+FAIL shot 40 corr_diff_edges=[23, 24] pred A=0 B=0
+FAIL shot 46 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 51 corr_diff_edges=[0, 1, 2, 3] pred A=0 B=0
+FAIL shot 52 corr_diff_edges=[1, 2, 6, 8, 12, 13] pred A=1 B=1
+FAIL shot 53 corr_diff_edges=[1, 2, 6, 7] pred A=1 B=1
+INVARIANT A fail=0 B fail=0
+MISMATCH: 10000 shots, 3531 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d5_r1_p0500_s1
+HDR d5_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r1_p0500_s1 MATCH
+(exit 0)
+$ sim/run_shot.sh (QEC_D=7 QEC_ROUNDS=1, mutant RTL) d7_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 331589 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d7_r1.edges --dets d7_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=2581 overflows=0 events=36543
+(exit 0)
+$ model/compare.py rtl model --graph d7_r1.edges --dets d7_r1_p0500_s1.dets.b8
+FAIL shot 2 corr_diff_edges=[35, 36, 37, 38, 42, 43, 44, 46] pred A=0 B=0
+FAIL shot 3 corr_diff_edges=[23, 24, 30, 31] pred A=0 B=0
+FAIL shot 7 corr_diff_edges=[4, 6, 12, 13] pred A=1 B=1
+FAIL shot 11 corr_diff_edges=[0, 1, 4, 5] pred A=0 B=0
+FAIL shot 12 corr_diff_edges=[7, 8, 14, 16, 22, 23, 47, 48] pred A=0 B=0
+FAIL shot 15 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 16 corr_diff_edges=[4, 5, 11, 12, 18, 19] pred A=1 B=1
+FAIL shot 17 corr_diff_edges=[2, 3, 9, 10, 16, 17, 19, 20, 26, 27] pred A=1 B=1
+FAIL shot 18 corr_diff_edges=[15, 16, 22, 23, 47, 48] pred A=0 B=0
+FAIL shot 20 corr_diff_edges=[4, 5, 7, 8, 14, 15] pred A=1 B=1
+FAIL shot 22 corr_diff_edges=[45, 46] pred A=0 B=0
+FAIL shot 23 corr_diff_edges=[4, 5] pred A=1 B=1
+FAIL shot 24 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 25 corr_diff_edges=[0, 3, 8, 10, 15, 17, 22, 23] pred A=1 B=1
+FAIL shot 27 corr_diff_edges=[47, 48] pred A=0 B=0
+FAIL shot 28 corr_diff_edges=[19, 20, 26, 27] pred A=0 B=0
+FAIL shot 31 corr_diff_edges=[47, 48] pred A=0 B=0
+FAIL shot 32 corr_diff_edges=[2, 3, 4, 5] pred A=0 B=0
+FAIL shot 34 corr_diff_edges=[0, 1, 2, 3, 11, 12, 18, 19] pred A=0 B=0
+FAIL shot 35 corr_diff_edges=[4, 5] pred A=1 B=1
+INVARIANT A fail=0 B fail=0
+MISMATCH: 10000 shots, 5332 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d7_r1_p0500_s1
+HDR d7_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d7_r1_p0500_s1 MATCH
+(exit 0)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=3, mutant RTL) d3_r3_p0300_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 258940 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d3_r3.edges --dets d3_r3_p0300_s1.dets.b8
+MODEL shots=10000 pred_ones=2549 overflows=0 events=19554
+(exit 0)
+$ model/compare.py rtl model --graph d3_r3.edges --dets d3_r3_p0300_s1.dets.b8
+FAIL shot 0 corr_diff_edges=[7, 8] pred A=0 B=0
+FAIL shot 4 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 5 corr_diff_edges=[20, 21] pred A=0 B=0
+FAIL shot 7 corr_diff_edges=[20, 21] pred A=0 B=0
+FAIL shot 12 corr_diff_edges=[18, 24, 25, 31] pred A=0 B=0
+FAIL shot 13 corr_diff_edges=[20, 21] pred A=0 B=0
+FAIL shot 15 corr_diff_edges=[46, 47] pred A=0 B=0
+FAIL shot 16 corr_diff_edges=[20, 21, 26, 27] pred A=1 B=1
+FAIL shot 17 corr_diff_edges=[13, 14, 20, 21, 39, 40] pred A=1 B=1
+FAIL shot 18 corr_diff_edges=[7, 8] pred A=0 B=0
+FAIL shot 19 corr_diff_edges=[39, 40] pred A=1 B=1
+FAIL shot 21 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 22 corr_diff_edges=[33, 34] pred A=0 B=0
+FAIL shot 23 corr_diff_edges=[46, 47] pred A=0 B=0
+FAIL shot 24 corr_diff_edges=[13, 14] pred A=1 B=1
+FAIL shot 27 corr_diff_edges=[0, 1, 46, 47] pred A=1 B=1
+FAIL shot 31 corr_diff_edges=[13, 14, 26, 27, 39, 40] pred A=1 B=1
+FAIL shot 35 corr_diff_edges=[7, 8] pred A=1 B=1
+FAIL shot 37 corr_diff_edges=[46, 47] pred A=0 B=0
+FAIL shot 38 corr_diff_edges=[33, 34] pred A=0 B=0
+INVARIANT A fail=0 B fail=0
+MISMATCH: 10000 shots, 3838 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d3_r3_p0300_s1
+HDR d3_r3_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r3_p0300_s1 MATCH
+(exit 0)

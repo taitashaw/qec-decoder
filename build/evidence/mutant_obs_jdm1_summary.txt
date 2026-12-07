@@ -1,0 +1,47 @@
+# Mutant obs_jdm1: rtl/qec_pkg.sv line 106, '(r < D)' to '(r < D || (r >= D*D - D && r < D*D))'. Scratch copy, 2026-12-05 06:57 PST
+testbench d3_r1_p0500_s1: done 10000 shot(s), 1201 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 175506 cycles simulated, 10000 shot(s) out (exit 3)
+compare d3_r1_p0500_s1: MISMATCH: 10000 shots, 1201 fail; INVARIANT A fail=1201 B fail=0
+header d3_r1_p0500_s1: HDR d3_r1_p0500_s1 MISMATCH: 10000 shots, 1201 fail; COUNTERS d3_r1_p0500_s1 MISMATCH PRED_ONES rtl=2401 model=1236 (exit 1)
+testbench d5_r1_p0500_s1: done 10000 shot(s), 1975 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 256188 cycles simulated, 10000 shot(s) out (exit 3)
+compare d5_r1_p0500_s1: MISMATCH: 10000 shots, 1975 fail; INVARIANT A fail=1975 B fail=0
+header d5_r1_p0500_s1: HDR d5_r1_p0500_s1 MISMATCH: 10000 shots, 1975 fail; COUNTERS d5_r1_p0500_s1 MISMATCH PRED_ONES rtl=3231 model=1958 (exit 1)
+testbench d7_r1_p0500_s1: done 10000 shot(s), 2572 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 331347 cycles simulated, 10000 shot(s) out (exit 3)
+compare d7_r1_p0500_s1: MISMATCH: 10000 shots, 2572 fail; INVARIANT A fail=2572 B fail=0
+header d7_r1_p0500_s1: HDR d7_r1_p0500_s1 MISMATCH: 10000 shots, 2572 fail; COUNTERS d7_r1_p0500_s1 MISMATCH PRED_ONES rtl=3897 model=2581 (exit 1)
+testbench d3_r3_p0300_s1: done 10000 shot(s), 2599 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 258915 cycles simulated, 10000 shot(s) out (exit 3)
+compare d3_r3_p0300_s1: MISMATCH: 10000 shots, 2599 fail; INVARIANT A fail=2599 B fail=0
+header d3_r3_p0300_s1: HDR d3_r3_p0300_s1 MISMATCH: 10000 shots, 2599 fail; COUNTERS d3_r3_p0300_s1 MISMATCH PRED_ONES rtl=3864 model=2549 (exit 1)
+testbench d3_r1_xall: done 16 shot(s), 5 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 588 cycles simulated, 16 shot(s) out (exit 3)
+compare d3_r1_xall: MISMATCH: 16 shots, 5 fail; INVARIANT A fail=5 B fail=0
+header d3_r1_xall: HDR d3_r1_xall MISMATCH: 16 shots, 5 fail; COUNTERS d3_r1_xall MISMATCH PRED_ONES rtl=8 model=5 (exit 1)
+testbench d5_r1_xall: done 4096 shot(s), 1685 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 164041 cycles simulated, 4096 shot(s) out (exit 3)
+compare d5_r1_xall: MISMATCH: 4096 shots, 1685 fail; INVARIANT A fail=1685 B fail=0
+header d5_r1_xall: HDR d5_r1_xall MISMATCH: 4096 shots, 1685 fail; COUNTERS d5_r1_xall MISMATCH PRED_ONES rtl=2048 model=1685 (exit 1)
+selftest: TOTAL 21: 21 pass, 0 fail (exit 0)
+testbench d3_r1_xfaults1: done 9 shot(s), 3 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 378 cycles simulated, 9 shot(s) out (exit 3)
+faults d3_r1: FAULTS shots=9 logical_fail=3 (exit 1)
+testbench d5_r1_xfaults2: done 325 shot(s), 105 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 10822 cycles simulated, 325 shot(s) out (exit 3)
+faults d5_r1: FAULTS shots=325 logical_fail=105 (exit 1)
+compare catch d3_r1_p0500_s1: bit-exact difference in 1201 shot(s)
+compare catch d3_r1_p0500_s1: header difference in 1201 shot(s)
+compare catch d3_r1_p0500_s1: counter difference PRED_ONES rtl=2401 model=1236
+compare catch d5_r1_p0500_s1: bit-exact difference in 1975 shot(s)
+compare catch d5_r1_p0500_s1: header difference in 1975 shot(s)
+compare catch d5_r1_p0500_s1: counter difference PRED_ONES rtl=3231 model=1958
+compare catch d7_r1_p0500_s1: bit-exact difference in 2572 shot(s)
+compare catch d7_r1_p0500_s1: header difference in 2572 shot(s)
+compare catch d7_r1_p0500_s1: counter difference PRED_ONES rtl=3897 model=2581
+compare catch d3_r3_p0300_s1: bit-exact difference in 2599 shot(s)
+compare catch d3_r3_p0300_s1: header difference in 2599 shot(s)
+compare catch d3_r3_p0300_s1: counter difference PRED_ONES rtl=3864 model=2549
+compare catch d3_r1_xall: bit-exact difference in 5 shot(s)
+compare catch d3_r1_xall: header difference in 5 shot(s)
+compare catch d3_r1_xall: counter difference PRED_ONES rtl=8 model=5
+compare catch d5_r1_xall: bit-exact difference in 1685 shot(s)
+compare catch d5_r1_xall: header difference in 1685 shot(s)
+compare catch d5_r1_xall: counter difference PRED_ONES rtl=2048 model=1685
+CAUGHT_BY compare: yes
+CAUGHT_BY invariant: yes
+CAUGHT_BY selftest: no
+CAUGHT_BY faults: yes
+MUTANT CAUGHT

@@ -1,0 +1,12 @@
+# Mutation: rtl/qec_edge.sv line 32, '(full || u_cid == v_id)' to '(full)'. Scratch copy, 2026-12-05 06:57 PST
+--- rtl/qec_edge.sv
++++ build/mutant/grow_internal/rtl/qec_edge.sv
+@@ -29,7 +29,7 @@
+ 
+   // SPEC 4.4 step 4: s = min(2, s + act(u) + act(v)) when s < 2 and cid(u) != cid(v), else keep s.
+   assign s_sum  = {1'b0, s} + {2'b0, u_odd} + {2'b0, v_act};
+-  assign s_next = (full || u_cid == v_id) ? s : ((s_sum >= 3'd2) ? 2'd2 : s_sum[1:0]);
++  assign s_next = (full) ? s : ((s_sum >= 3'd2) ? 2'd2 : s_sum[1:0]);
+ 
+   always_ff @(posedge clk) begin
+     if (!rst_n || load) begin

@@ -1,0 +1,53 @@
+# Mutant b_grows: rtl/qec_core.sv line 64, 'assign nb_odd[k] = 1'b0;' to 'assign nb_odd[k] = 1'b1;'. Scratch copy, 2026-12-05 06:57 PST
+testbench d3_r1_p0500_s1: done 10000 shot(s), 2557 invariant failure(s), 0 LEN_ERR, 2557 OVERFLOW, 0 counter mismatch(es), 327832 cycles simulated, 10000 shot(s) out (exit 3)
+compare d3_r1_p0500_s1: MISMATCH: 10000 shots, 2557 fail; INVARIANT A fail=2557 B fail=0
+header d3_r1_p0500_s1: HDR d3_r1_p0500_s1 MISMATCH: 10000 shots, 2557 fail; COUNTERS d3_r1_p0500_s1 MISMATCH OVERFLOWS rtl=2557 model=0; COUNTERS d3_r1_p0500_s1 MISMATCH PRED_ONES rtl=0 model=1236 (exit 1)
+testbench d5_r1_p0500_s1: done 10000 shot(s), 4110 invariant failure(s), 0 LEN_ERR, 4110 OVERFLOW, 0 counter mismatch(es), 1033716 cycles simulated, 10000 shot(s) out (exit 3)
+compare d5_r1_p0500_s1: MISMATCH: 10000 shots, 4110 fail; INVARIANT A fail=4110 B fail=0
+header d5_r1_p0500_s1: HDR d5_r1_p0500_s1 MISMATCH: 10000 shots, 4110 fail; COUNTERS d5_r1_p0500_s1 MISMATCH OVERFLOWS rtl=4110 model=0; COUNTERS d5_r1_p0500_s1 MISMATCH PRED_ONES rtl=0 model=1958 (exit 1)
+testbench d7_r1_p0500_s1: done 10000 shot(s), 5440 invariant failure(s), 0 LEN_ERR, 5440 OVERFLOW, 0 counter mismatch(es), 2423568 cycles simulated, 10000 shot(s) out (exit 3)
+compare d7_r1_p0500_s1: MISMATCH: 10000 shots, 5440 fail; INVARIANT A fail=5440 B fail=0
+header d7_r1_p0500_s1: HDR d7_r1_p0500_s1 MISMATCH: 10000 shots, 5440 fail; COUNTERS d7_r1_p0500_s1 MISMATCH OVERFLOWS rtl=5440 model=0; COUNTERS d7_r1_p0500_s1 MISMATCH PRED_ONES rtl=0 model=2581 (exit 1)
+testbench d3_r3_p0300_s1: done 10000 shot(s), 4970 invariant failure(s), 0 LEN_ERR, 4970 OVERFLOW, 0 counter mismatch(es), 2126643 cycles simulated, 10000 shot(s) out (exit 3)
+compare d3_r3_p0300_s1: MISMATCH: 10000 shots, 4970 fail; INVARIANT A fail=4970 B fail=0
+header d3_r3_p0300_s1: HDR d3_r3_p0300_s1 MISMATCH: 10000 shots, 4970 fail; COUNTERS d3_r3_p0300_s1 MISMATCH OVERFLOWS rtl=4970 model=0; COUNTERS d3_r3_p0300_s1 MISMATCH PRED_ONES rtl=0 model=2549 (exit 1)
+testbench d3_r1_xall: done 16 shot(s), 11 invariant failure(s), 0 LEN_ERR, 11 OVERFLOW, 0 counter mismatch(es), 1234 cycles simulated, 16 shot(s) out (exit 3)
+compare d3_r1_xall: MISMATCH: 16 shots, 11 fail; INVARIANT A fail=11 B fail=0
+header d3_r1_xall: HDR d3_r1_xall MISMATCH: 16 shots, 11 fail; COUNTERS d3_r1_xall MISMATCH OVERFLOWS rtl=11 model=0; COUNTERS d3_r1_xall MISMATCH PRED_ONES rtl=0 model=5 (exit 1)
+testbench d5_r1_xall: done 4096 shot(s), 3521 invariant failure(s), 0 LEN_ERR, 3521 OVERFLOW, 0 counter mismatch(es), 819024 cycles simulated, 4096 shot(s) out (exit 3)
+compare d5_r1_xall: MISMATCH: 4096 shots, 3521 fail; INVARIANT A fail=3521 B fail=0
+header d5_r1_xall: HDR d5_r1_xall MISMATCH: 4096 shots, 3521 fail; COUNTERS d5_r1_xall MISMATCH OVERFLOWS rtl=3521 model=0; COUNTERS d5_r1_xall MISMATCH PRED_ONES rtl=0 model=1685 (exit 1)
+selftest: TOTAL 21: 12 pass, 9 fail (exit 1)
+testbench d3_r1_xfaults1: done 9 shot(s), 6 invariant failure(s), 0 LEN_ERR, 6 OVERFLOW, 0 counter mismatch(es), 737 cycles simulated, 9 shot(s) out (exit 3)
+faults d3_r1: FAULTS shots=9 logical_fail=3 (exit 1)
+testbench d5_r1_xfaults2: done 325 shot(s), 223 invariant failure(s), 0 LEN_ERR, 223 OVERFLOW, 0 counter mismatch(es), 53035 cycles simulated, 325 shot(s) out (exit 3)
+faults d5_r1: FAULTS shots=325 logical_fail=105 (exit 1)
+compare catch d3_r1_p0500_s1: bit-exact difference in 2557 shot(s)
+compare catch d3_r1_p0500_s1: header difference in 2557 shot(s)
+compare catch d3_r1_p0500_s1: counter difference OVERFLOWS rtl=2557 model=0
+compare catch d3_r1_p0500_s1: counter difference PRED_ONES rtl=0 model=1236
+compare catch d5_r1_p0500_s1: bit-exact difference in 4110 shot(s)
+compare catch d5_r1_p0500_s1: header difference in 4110 shot(s)
+compare catch d5_r1_p0500_s1: counter difference OVERFLOWS rtl=4110 model=0
+compare catch d5_r1_p0500_s1: counter difference PRED_ONES rtl=0 model=1958
+compare catch d7_r1_p0500_s1: bit-exact difference in 5440 shot(s)
+compare catch d7_r1_p0500_s1: header difference in 5440 shot(s)
+compare catch d7_r1_p0500_s1: counter difference OVERFLOWS rtl=5440 model=0
+compare catch d7_r1_p0500_s1: counter difference PRED_ONES rtl=0 model=2581
+compare catch d3_r3_p0300_s1: bit-exact difference in 4970 shot(s)
+compare catch d3_r3_p0300_s1: header difference in 4970 shot(s)
+compare catch d3_r3_p0300_s1: counter difference OVERFLOWS rtl=4970 model=0
+compare catch d3_r3_p0300_s1: counter difference PRED_ONES rtl=0 model=2549
+compare catch d3_r1_xall: bit-exact difference in 11 shot(s)
+compare catch d3_r1_xall: header difference in 11 shot(s)
+compare catch d3_r1_xall: counter difference OVERFLOWS rtl=11 model=0
+compare catch d3_r1_xall: counter difference PRED_ONES rtl=0 model=5
+compare catch d5_r1_xall: bit-exact difference in 3521 shot(s)
+compare catch d5_r1_xall: header difference in 3521 shot(s)
+compare catch d5_r1_xall: counter difference OVERFLOWS rtl=3521 model=0
+compare catch d5_r1_xall: counter difference PRED_ONES rtl=0 model=1685
+CAUGHT_BY compare: yes
+CAUGHT_BY invariant: yes
+CAUGHT_BY selftest: yes
+CAUGHT_BY faults: yes
+MUTANT CAUGHT

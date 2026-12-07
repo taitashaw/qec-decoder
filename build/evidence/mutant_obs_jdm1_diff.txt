@@ -1,0 +1,12 @@
+# Mutation: rtl/qec_pkg.sv line 106, '(r < D)' to '(r < D || (r >= D*D - D && r < D*D))'. Scratch copy, 2026-12-05 06:57 PST
+--- rtl/qec_pkg.sv
++++ build/mutant/obs_jdm1/rtl/qec_pkg.sv
+@@ -103,7 +103,7 @@
+   function automatic bit edge_obs(int e);
+     int r;
+     r = e % ESTRIDE;
+-    return (r < D) ? 1'b1 : 1'b0;
++    return (r < D || (r >= D*D - D && r < D*D)) ? 1'b1 : 1'b0;
+   endfunction
+ 
+   function automatic bit edge_at(int e, int v);

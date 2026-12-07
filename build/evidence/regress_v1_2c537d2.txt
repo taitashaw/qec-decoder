@@ -1,0 +1,300 @@
+=== stage pytest: 2026-12-05 17:26:50 PST
+........................................................................ [ 46%]
+........................................................................ [ 92%]
+............                                                             [100%]
+156 passed in 333.10s (0:05:33)
+STAGE pytest rc=0 334s
+=== stage selftests: 2026-12-05 17:32:24 PST
+PASS [default] t00_empty: corr [] pred 0
+PASS [default] t01_bulk: corr [4] pred 0
+PASS [default] t02_boundary: corr [2] pred 1
+PASS [default] t03_chain: corr [0, 5] pred 1
+PASS [default] t04_tie: corr [0] pred 1
+PASS [default] t05_meas: corr [22] pred 0
+PASS [default] t06_meas_first: corr [12] pred 0
+PASS [randreset] t00_empty: corr [] pred 0
+PASS [randreset] t01_bulk: corr [4] pred 0
+PASS [randreset] t02_boundary: corr [2] pred 1
+PASS [randreset] t03_chain: corr [0, 5] pred 1
+PASS [randreset] t04_tie: corr [0] pred 1
+PASS [randreset] t05_meas: corr [22] pred 0
+PASS [randreset] t06_meas_first: corr [12] pred 0
+PASS [axi-stagger] t00_empty: corr [] pred 0
+PASS [axi-stagger] t01_bulk: corr [4] pred 0
+PASS [axi-stagger] t02_boundary: corr [2] pred 1
+PASS [axi-stagger] t03_chain: corr [0, 5] pred 1
+PASS [axi-stagger] t04_tie: corr [0] pred 1
+PASS [axi-stagger] t05_meas: corr [22] pred 0
+PASS [axi-stagger] t06_meas_first: corr [12] pred 0
+TOTAL 21: 21 pass, 0 fail
+STAGE selftests rc=0 12s
+=== stage exhaustive: 2026-12-05 17:32:36 PST
+$ make_exhaustive.py --graph d3_r1.edges --mode all
+EXHAUSTIVE d=3 rounds=1 mode=all nzdet=4 shots=16
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1) d3_r1_xall.dets.b8
+ID 0x51454344
+done 16 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 588 cycles simulated
+$ model/qec_model.py --graph d3_r1.edges --dets d3_r1_xall.dets.b8
+MODEL shots=16 pred_ones=5 overflows=0 events=32
+$ model/compare.py rtl model --graph d3_r1.edges --dets d3_r1_xall.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 16 shots, 0 fail
+$ sim/hdr_check.py rtl model
+HDR d3_r1_xall.rtl MATCH: 16 shots, 0 fail
+COUNTERS d3_r1_xall.rtl MATCH
+$ minweight_d3.py --graph d3_r1.edges --corr d3_r1_xall.rtl.corr.01
+syndromes=16 weight_equal=14 weight_above=2
+ABOVE shot 7 weight 3 min 2
+ABOVE shot 14 weight 3 min 2
+$ make_exhaustive.py --graph d5_r1.edges --mode all
+EXHAUSTIVE d=5 rounds=1 mode=all nzdet=12 shots=4096
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1) d5_r1_xall.dets.b8
+ID 0x51454344
+done 4096 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 164041 cycles simulated
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_xall.dets.b8
+MODEL shots=4096 pred_ones=1685 overflows=0 events=24576
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_xall.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 4096 shots, 0 fail
+$ sim/hdr_check.py rtl model
+HDR d5_r1_xall.rtl MATCH: 4096 shots, 0 fail
+COUNTERS d5_r1_xall.rtl MATCH
+$ make_exhaustive.py --graph d3_r3.edges --mode all
+EXHAUSTIVE d=3 rounds=3 mode=all nzdet=16 shots=65536
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=3) d3_r3_xall.dets.b8
+ID 0x51454344
+done 65536 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 2638056 cycles simulated
+$ model/qec_model.py --graph d3_r3.edges --dets d3_r3_xall.dets.b8
+MODEL shots=65536 pred_ones=28572 overflows=0 events=524288
+$ model/compare.py rtl model --graph d3_r3.edges --dets d3_r3_xall.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 65536 shots, 0 fail
+$ sim/hdr_check.py rtl model
+HDR d3_r3_xall.rtl MATCH: 65536 shots, 0 fail
+COUNTERS d3_r3_xall.rtl MATCH
+$ make_exhaustive.py --graph d3_r1.edges --mode faults --max-weight 1
+EXHAUSTIVE d=3 rounds=1 mode=faults max_weight=1 nedge=9 shots=9 obs_ones=3
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1) d3_r1_xfaults1.dets.b8
+ID 0x51454344
+done 9 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 378 cycles simulated
+$ model/qec_model.py --graph d3_r1.edges --dets d3_r1_xfaults1.dets.b8
+MODEL shots=9 pred_ones=3 overflows=0 events=12
+$ model/compare.py rtl model --graph d3_r1.edges --dets d3_r1_xfaults1.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 9 shots, 0 fail
+$ sim/hdr_check.py rtl model
+HDR d3_r1_xfaults1.rtl MATCH: 9 shots, 0 fail
+COUNTERS d3_r1_xfaults1.rtl MATCH
+$ check_faults.py --pred d3_r1_xfaults1.rtl.pred.01 --obs d3_r1_xfaults1.obs.01
+FAULTS shots=9 logical_fail=0
+$ check_faults.py --pred d3_r1_xfaults1.model.pred.01 --obs d3_r1_xfaults1.obs.01
+FAULTS shots=9 logical_fail=0
+$ make_exhaustive.py --graph d5_r1.edges --mode faults --max-weight 2
+EXHAUSTIVE d=5 rounds=1 mode=faults max_weight=2 nedge=25 shots=325 obs_ones=105
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1) d5_r1_xfaults2.dets.b8
+ID 0x51454344
+done 325 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 10822 cycles simulated
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_xfaults2.dets.b8
+MODEL shots=325 pred_ones=105 overflows=0 events=896
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_xfaults2.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 325 shots, 0 fail
+$ sim/hdr_check.py rtl model
+HDR d5_r1_xfaults2.rtl MATCH: 325 shots, 0 fail
+COUNTERS d5_r1_xfaults2.rtl MATCH
+$ check_faults.py --pred d5_r1_xfaults2.rtl.pred.01 --obs d5_r1_xfaults2.obs.01
+FAULTS shots=325 logical_fail=0
+$ check_faults.py --pred d5_r1_xfaults2.model.pred.01 --obs d5_r1_xfaults2.obs.01
+FAULTS shots=325 logical_fail=0
+$ make_exhaustive.py --graph d3_r3.edges --mode faults --max-weight 1
+EXHAUSTIVE d=3 rounds=3 mode=faults max_weight=1 nedge=48 shots=48 obs_ones=12
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=3) d3_r3_xfaults1.dets.b8
+ID 0x51454344
+done 48 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 1467 cycles simulated
+$ model/qec_model.py --graph d3_r3.edges --dets d3_r3_xfaults1.dets.b8
+MODEL shots=48 pred_ones=12 overflows=0 events=72
+$ model/compare.py rtl model --graph d3_r3.edges --dets d3_r3_xfaults1.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 48 shots, 0 fail
+$ sim/hdr_check.py rtl model
+HDR d3_r3_xfaults1.rtl MATCH: 48 shots, 0 fail
+COUNTERS d3_r3_xfaults1.rtl MATCH
+$ check_faults.py --pred d3_r3_xfaults1.rtl.pred.01 --obs d3_r3_xfaults1.obs.01
+FAULTS shots=48 logical_fail=0
+$ check_faults.py --pred d3_r3_xfaults1.model.pred.01 --obs d3_r3_xfaults1.obs.01
+FAULTS shots=48 logical_fail=0
+$ make_exhaustive.py --graph d5_r5.edges --mode faults --max-weight 2
+EXHAUSTIVE d=5 rounds=5 mode=faults max_weight=2 nedge=210 shots=22155 obs_ones=5430
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=5) d5_r5_xfaults2.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top.o Vqec_top___024root__DepSet_h07ae451d__0.o Vqec_top___024root__DepSet_he38a44a4__0.o Vqec_top___024root__DepSet_he38a44a4__1.o Vqec_top___024root__DepSet_he38a44a4__2.o Vqec_top__ConstPool_0.o Vqec_top___024root__Slow.o Vqec_top___024root__DepSet_h07ae451d__0__Slow.o Vqec_top___024root__DepSet_he38a44a4__0__Slow.o Vqec_top___024root__DepSet_he38a44a4__1__Slow.o Vqec_top__Syms.o
+ID 0x51454344
+done 22155 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 771402 cycles simulated
+$ model/qec_model.py --graph d5_r5.edges --dets d5_r5_xfaults2.dets.b8
+MODEL shots=22155 pred_ones=5430 overflows=0 events=74080
+$ model/compare.py rtl model --graph d5_r5.edges --dets d5_r5_xfaults2.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 22155 shots, 0 fail
+$ sim/hdr_check.py rtl model
+HDR d5_r5_xfaults2.rtl MATCH: 22155 shots, 0 fail
+COUNTERS d5_r5_xfaults2.rtl MATCH
+$ check_faults.py --pred d5_r5_xfaults2.rtl.pred.01 --obs d5_r5_xfaults2.obs.01
+FAULTS shots=22155 logical_fail=0
+$ check_faults.py --pred d5_r5_xfaults2.model.pred.01 --obs d5_r5_xfaults2.obs.01
+FAULTS shots=22155 logical_fail=0
+run_exhaustive.sh: all hard rules pass
+STAGE exhaustive rc=0 31s
+=== stage gen_shots: 2026-12-05 17:33:07 PST
+WROTE <run>/regress/build/regress/shots/d3_r1_p0100_s1 shots=10000 nzdet=4 nbytes=1
+WROTE <run>/regress/build/regress/shots/d3_r1_p0300_s1 shots=10000 nzdet=4 nbytes=1
+WROTE <run>/regress/build/regress/shots/d3_r1_p0500_s1 shots=10000 nzdet=4 nbytes=1
+WROTE <run>/regress/build/regress/shots/d5_r1_p0100_s1 shots=10000 nzdet=12 nbytes=2
+WROTE <run>/regress/build/regress/shots/d5_r1_p0300_s1 shots=10000 nzdet=12 nbytes=2
+WROTE <run>/regress/build/regress/shots/d5_r1_p0500_s1 shots=10000 nzdet=12 nbytes=2
+WROTE <run>/regress/build/regress/shots/d7_r1_p0100_s1 shots=10000 nzdet=24 nbytes=3
+WROTE <run>/regress/build/regress/shots/d7_r1_p0300_s1 shots=10000 nzdet=24 nbytes=3
+WROTE <run>/regress/build/regress/shots/d7_r1_p0500_s1 shots=10000 nzdet=24 nbytes=3
+WROTE <run>/regress/build/regress/shots/d3_r3_p0100_s1 shots=10000 nzdet=16 nbytes=2
+WROTE <run>/regress/build/regress/shots/d3_r3_p0300_s1 shots=10000 nzdet=16 nbytes=2
+WROTE <run>/regress/build/regress/shots/d5_r5_p0100_s1 shots=10000 nzdet=72 nbytes=9
+WROTE <run>/regress/build/regress/shots/d5_r5_p0300_s1 shots=10000 nzdet=72 nbytes=9
+WROTE <run>/regress/build/regress/shots/d7_r7_p0100_s1 shots=1000 nzdet=192 nbytes=24
+WROTE <run>/regress/build/regress/shots/d9_r9_p0100_s1 shots=1000 nzdet=400 nbytes=50
+WROTE <run>/regress/build/regress/shots/d11_r11_p0100_s1 shots=1000 nzdet=720 nbytes=90
+WROTE <run>/regress/build/regress/shots/d9_r1_p0300_s1 shots=1000 nzdet=40 nbytes=5
+WROTE <run>/regress/build/regress/shots/d11_r1_p0300_s1 shots=1000 nzdet=60 nbytes=8
+STAGE gen_shots rc=0 4s
+=== stage rtl: 2026-12-05 17:33:11 PST
+RUN rtl d3_r1_p0100_s1 rc=0
+RUN rtl d3_r1_p0300_s1 rc=0
+RUN rtl d3_r1_p0500_s1 rc=0
+RUN rtl d5_r1_p0100_s1 rc=0
+RUN rtl d5_r1_p0300_s1 rc=0
+RUN rtl d5_r1_p0500_s1 rc=0
+RUN rtl d7_r1_p0100_s1 rc=0
+RUN rtl d7_r1_p0300_s1 rc=0
+RUN rtl d7_r1_p0500_s1 rc=0
+RUN rtl d3_r3_p0100_s1 rc=0
+RUN rtl d3_r3_p0300_s1 rc=0
+RUN rtl d5_r5_p0100_s1 rc=0
+RUN rtl d5_r5_p0300_s1 rc=0
+RUN rtl d7_r7_p0100_s1 rc=0
+RUN rtl d9_r9_p0100_s1 rc=0
+RUN rtl d11_r11_p0100_s1 rc=0
+RUN rtl d9_r1_p0300_s1 rc=0
+RUN rtl d11_r1_p0300_s1 rc=0
+STAGE rtl rc=0 186s
+=== stage model: 2026-12-05 17:36:17 PST
+RUN model d3_r1_p0100_s1 rc=0
+RUN model d3_r1_p0300_s1 rc=0
+RUN model d3_r1_p0500_s1 rc=0
+RUN model d5_r1_p0100_s1 rc=0
+RUN model d5_r1_p0300_s1 rc=0
+RUN model d5_r1_p0500_s1 rc=0
+RUN model d7_r1_p0100_s1 rc=0
+RUN model d7_r1_p0300_s1 rc=0
+RUN model d7_r1_p0500_s1 rc=0
+RUN model d3_r3_p0100_s1 rc=0
+RUN model d3_r3_p0300_s1 rc=0
+RUN model d5_r5_p0100_s1 rc=0
+RUN model d5_r5_p0300_s1 rc=0
+RUN model d7_r7_p0100_s1 rc=0
+RUN model d9_r9_p0100_s1 rc=0
+RUN model d11_r11_p0100_s1 rc=0
+RUN model d9_r1_p0300_s1 rc=0
+RUN model d11_r1_p0300_s1 rc=0
+STAGE model rc=0 15s
+=== stage compare: 2026-12-05 17:36:32 PST
+# RTL (Verilator, sim/run_shot.sh) vs model (model/qec_model.py), bit-exact pred and corr, 18 files of 10000 shots, seed 1, run 2026-12-05 17:36:32 PST
+PASS d11_r11_p0100_s1 shots=1000
+PASS d11_r1_p0300_s1 shots=1000
+PASS d3_r1_p0100_s1 shots=10000
+PASS d3_r1_p0300_s1 shots=10000
+PASS d3_r1_p0500_s1 shots=10000
+PASS d3_r3_p0100_s1 shots=10000
+PASS d3_r3_p0300_s1 shots=10000
+PASS d5_r1_p0100_s1 shots=10000
+PASS d5_r1_p0300_s1 shots=10000
+PASS d5_r1_p0500_s1 shots=10000
+PASS d5_r5_p0100_s1 shots=10000
+PASS d5_r5_p0300_s1 shots=10000
+PASS d7_r1_p0100_s1 shots=10000
+PASS d7_r1_p0300_s1 shots=10000
+PASS d7_r1_p0500_s1 shots=10000
+PASS d7_r7_p0100_s1 shots=1000
+PASS d9_r1_p0300_s1 shots=1000
+PASS d9_r9_p0100_s1 shots=1000
+TOTAL 18 files, 135000 shots: 135000 pass, 0 fail
+STAGE compare rc=0 0s
+=== stage header: 2026-12-05 17:36:32 PST
+HDR d11_r11_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d11_r11_p0100_s1 MATCH
+HDR d11_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d11_r1_p0300_s1 MATCH
+HDR d3_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r1_p0100_s1 MATCH
+HDR d3_r1_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r1_p0300_s1 MATCH
+HDR d3_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r1_p0500_s1 MATCH
+HDR d3_r3_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r3_p0100_s1 MATCH
+HDR d3_r3_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r3_p0300_s1 MATCH
+HDR d5_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r1_p0100_s1 MATCH
+HDR d5_r1_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r1_p0300_s1 MATCH
+HDR d5_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r1_p0500_s1 MATCH
+HDR d5_r5_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r5_p0100_s1 MATCH
+HDR d5_r5_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r5_p0300_s1 MATCH
+HDR d7_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d7_r1_p0100_s1 MATCH
+HDR d7_r1_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d7_r1_p0300_s1 MATCH
+HDR d7_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d7_r1_p0500_s1 MATCH
+HDR d7_r7_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d7_r7_p0100_s1 MATCH
+HDR d9_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d9_r1_p0300_s1 MATCH
+HDR d9_r9_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d9_r9_p0100_s1 MATCH
+HDR TOTAL 18 files: 18 match, 0 fail
+STAGE header rc=0 1s
+=== stage batch: 2026-12-05 17:36:33 PST
+d3_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+HDR d3_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r1_p0100_s1 MATCH
+d5_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+HDR d5_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r1_p0100_s1 MATCH
+d7_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+HDR d7_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d7_r1_p0100_s1 MATCH
+d3_r3_p0100_s1 MATCH: 10000 shots, 0 fail
+HDR d3_r3_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r3_p0100_s1 MATCH
+d5_r5_p0100_s1 MATCH: 10000 shots, 0 fail
+HDR d5_r5_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r5_p0100_s1 MATCH
+d7_r7_p0100_s1 MATCH: 1000 shots, 0 fail
+HDR d7_r7_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d7_r7_p0100_s1 MATCH
+d9_r9_p0100_s1 MATCH: 1000 shots, 0 fail
+HDR d9_r9_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d9_r9_p0100_s1 MATCH
+d11_r11_p0100_s1 MATCH: 1000 shots, 0 fail
+HDR d11_r11_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d11_r11_p0100_s1 MATCH
+d9_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+HDR d9_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d9_r1_p0300_s1 MATCH
+d11_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+HDR d11_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d11_r1_p0300_s1 MATCH
+BATCH TOTAL rc=0
+STAGE batch rc=0 8s
+REGRESS PASS

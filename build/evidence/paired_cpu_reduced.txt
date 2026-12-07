@@ -1,0 +1,32 @@
+ROW cc d=3 p=0.08 pymatching shots=20000 errors=1674 ler=8.3700e-02 paired=
+ROW cc d=3 p=0.08 model shots=20000 errors=1983 ler=9.9150e-02 paired=
+ROW cc d=3 p=0.08 verilator shots=10000 errors=1013 ler=1.0130e-01 paired=0
+ROW cc d=5 p=0.08 pymatching shots=20000 errors=1554 ler=7.7700e-02 paired=
+ROW cc d=5 p=0.08 model shots=20000 errors=1749 ler=8.7450e-02 paired=
+ROW cc d=5 p=0.08 verilator shots=10000 errors=895 ler=8.9500e-02 paired=0
+ROW cc d=7 p=0.08 pymatching shots=20000 errors=1441 ler=7.2050e-02 paired=
+ROW cc d=7 p=0.08 model shots=20000 errors=1819 ler=9.0950e-02 paired=
+ROW cc d=7 p=0.08 verilator shots=10000 errors=915 ler=9.1500e-02 paired=0
+ROW cc d=9 p=0.08 pymatching shots=20000 errors=1250 ler=6.2500e-02 paired=
+ROW cc d=9 p=0.08 model shots=20000 errors=1665 ler=8.3250e-02 paired=
+ROW cc d=9 p=0.08 verilator shots=10000 errors=846 ler=8.4600e-02 paired=0
+ROW cc d=11 p=0.08 pymatching shots=20000 errors=1149 ler=5.7450e-02 paired=
+ROW cc d=11 p=0.08 model shots=20000 errors=1629 ler=8.1450e-02 paired=
+ROW cc d=11 p=0.08 verilator shots=10000 errors=815 ler=8.1500e-02 paired=0
+ROW phen d=3 p=0.02 pymatching shots=20000 errors=982 ler=4.9100e-02 paired=
+ROW phen d=3 p=0.02 model shots=20000 errors=1114 ler=5.5700e-02 paired=
+ROW phen d=3 p=0.02 verilator shots=10000 errors=526 ler=5.2600e-02 paired=0
+ROW phen d=5 p=0.02 pymatching shots=20000 errors=810 ler=4.0500e-02 paired=
+ROW phen d=5 p=0.02 model shots=20000 errors=941 ler=4.7050e-02 paired=
+ROW phen d=5 p=0.02 verilator shots=10000 errors=470 ler=4.7000e-02 paired=0
+ROW phen d=7 p=0.02 pymatching shots=20000 errors=563 ler=2.8150e-02 paired=
+ROW phen d=7 p=0.02 model shots=20000 errors=851 ler=4.2550e-02 paired=
+ROW phen d=7 p=0.02 verilator shots=10000 errors=419 ler=4.1900e-02 paired=0
+ROW phen d=9 p=0.02 pymatching shots=20000 errors=400 ler=2.0000e-02 paired=
+ROW phen d=9 p=0.02 model shots=20000 errors=669 ler=3.3450e-02 paired=
+ROW phen d=9 p=0.02 verilator shots=10000 errors=355 ler=3.5500e-02 paired=0
+ROW phen d=11 p=0.02 pymatching shots=20000 errors=286 ler=1.4300e-02 paired=
+ROW phen d=11 p=0.02 model shots=20000 errors=509 ler=2.5450e-02 paired=
+ROW phen d=11 p=0.02 verilator shots=10000 errors=245 ler=2.4500e-02 paired=0
+PAIRED model-vs-verilator mismatches=0
+PAIRED model-vs-board mismatches=0

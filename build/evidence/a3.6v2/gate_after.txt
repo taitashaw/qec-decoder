@@ -1,0 +1,10 @@
+d11_r1 TIMING_GATE PASS WNS 1.655 ns TNS 0.000 ns setup failing 0 of 6464 WHS 0.042 ns hold failing 0 of 6464
+d11_r11 TIMING_GATE PASS WNS 0.030 ns TNS 0.000 ns setup failing 0 of 53673 WHS 0.040 ns hold failing 0 of 53673
+d3_r1 TIMING_GATE PASS WNS 1.649 ns TNS 0.000 ns setup failing 0 of 3575 WHS 0.034 ns hold failing 0 of 3575
+d3_r3 TIMING_GATE PASS WNS 2.076 ns TNS 0.000 ns setup failing 0 of 4307 WHS 0.042 ns hold failing 0 of 4307
+d5_r1 TIMING_GATE PASS WNS 2.175 ns TNS 0.000 ns setup failing 0 of 4003 WHS 0.042 ns hold failing 0 of 4003
+d5_r5 TIMING_GATE PASS WNS 0.214 ns TNS 0.000 ns setup failing 0 of 7635 WHS 0.042 ns hold failing 0 of 7635
+d7_r1 TIMING_GATE PASS WNS 2.010 ns TNS 0.000 ns setup failing 0 of 4558 WHS 0.043 ns hold failing 0 of 4558
+d7_r7 TIMING_GATE PASS WNS 0.291 ns TNS 0.000 ns setup failing 0 of 15730 WHS 0.042 ns hold failing 0 of 15730
+d9_r1 TIMING_GATE PASS WNS 2.025 ns TNS 0.000 ns setup failing 0 of 5446 WHS 0.041 ns hold failing 0 of 5446
+d9_r9 TIMING_GATE PASS WNS 0.047 ns TNS 0.000 ns setup failing 0 of 30132 WHS 0.042 ns hold failing 0 of 30132

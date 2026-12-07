@@ -1,0 +1,21 @@
+# Mutant tie_hi_port distance fault sweeps: rtl/qec_pe.sv line 38, 'for (int k = 0; k < MAXDEG; k++)' to 'for (int k = MAXDEG - 1; k >= 0; k--)'. Scratch copy, 2026-12-05 06:58 PST
+$ make_exhaustive.py --graph d3_r1.edges --mode faults --max-weight 1
+EXHAUSTIVE d=3 rounds=1 mode=faults max_weight=1 nedge=9 shots=9 obs_ones=3
+(exit 0)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_xfaults1.dets.b8
+ID 0x51454344
+done 9 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 378 cycles simulated
+(exit 0)
+$ check_faults.py --pred d3_r1_xfaults1.rtl.pred.01 --obs d3_r1_xfaults1.obs.01
+FAULTS shots=9 logical_fail=0
+(exit 0)
+$ make_exhaustive.py --graph d5_r1.edges --mode faults --max-weight 2
+EXHAUSTIVE d=5 rounds=1 mode=faults max_weight=2 nedge=25 shots=325 obs_ones=105
+(exit 0)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_xfaults2.dets.b8
+ID 0x51454344
+done 325 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 10822 cycles simulated
+(exit 0)
+$ check_faults.py --pred d5_r1_xfaults2.rtl.pred.01 --obs d5_r1_xfaults2.obs.01
+FAULTS shots=325 logical_fail=0
+(exit 0)

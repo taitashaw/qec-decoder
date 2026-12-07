@@ -1,0 +1,225 @@
+# Mutant grow_by_1 regression shots, RTL vs model: rtl/qec_edge.sv line 31, '{2'b0, u_odd} + {2'b0, v_act}' to '{2'b0, u_odd | v_act}'. Scratch copy, 2026-12-05 06:57 PST
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 176169 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d3_r1.edges --dets d3_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=1236 overflows=0 events=5457
+(exit 0)
+$ model/compare.py rtl model --graph d3_r1.edges --dets d3_r1_p0500_s1.dets.b8
+FAIL shot 10 corr_diff_edges=[0, 3, 6] pred A=1 B=0
+FAIL shot 16 corr_diff_edges=[0, 3, 6] pred A=1 B=0
+FAIL shot 23 corr_diff_edges=[2, 5, 7] pred A=1 B=0
+FAIL shot 24 corr_diff_edges=[0, 3, 6] pred A=1 B=0
+FAIL shot 27 corr_diff_edges=[0, 4, 7] pred A=1 B=0
+FAIL shot 30 corr_diff_edges=[0, 4, 7] pred A=1 B=0
+FAIL shot 38 corr_diff_edges=[0, 3, 6] pred A=1 B=0
+FAIL shot 49 corr_diff_edges=[0, 4, 7] pred A=1 B=0
+FAIL shot 59 corr_diff_edges=[0, 3, 6] pred A=1 B=0
+FAIL shot 65 corr_diff_edges=[2, 5, 7] pred A=1 B=0
+FAIL shot 66 corr_diff_edges=[0, 4, 7] pred A=1 B=0
+FAIL shot 71 corr_diff_edges=[2, 5, 7] pred A=1 B=0
+FAIL shot 78 corr_diff_edges=[0, 3, 6] pred A=1 B=0
+FAIL shot 87 corr_diff_edges=[0, 4, 7] pred A=1 B=0
+FAIL shot 99 corr_diff_edges=[2, 5, 7] pred A=1 B=0
+FAIL shot 101 corr_diff_edges=[2, 5, 7] pred A=1 B=0
+FAIL shot 103 corr_diff_edges=[0, 4, 7] pred A=1 B=0
+FAIL shot 119 corr_diff_edges=[2, 5, 7] pred A=1 B=0
+FAIL shot 127 corr_diff_edges=[0, 3, 6] pred A=1 B=0
+FAIL shot 130 corr_diff_edges=[0, 4, 7] pred A=1 B=0
+INVARIANT A fail=0 B fail=0
+MISMATCH: 10000 shots, 1239 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d3_r1_p0500_s1
+HDR d3_r1_p0500_s1 FAIL shot 10 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 16 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 23 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 24 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 27 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 30 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 38 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 49 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 59 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 65 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 66 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 71 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 78 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 87 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 99 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 101 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 103 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 119 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 127 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 FAIL shot 130 field=PRED_OBS0 A=1 B=0
+HDR d3_r1_p0500_s1 MISMATCH: 10000 shots, 1217 fail
+COUNTERS d3_r1_p0500_s1 MISMATCH PRED_ONES rtl=2415 model=1236
+(exit 1)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 263328 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=1958 overflows=0 events=17621
+(exit 0)
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_p0500_s1.dets.b8
+FAIL shot 58 corr_diff_edges=[17, 18, 21, 23] pred A=0 B=0
+FAIL shot 64 corr_diff_edges=[0, 2, 6, 7] pred A=0 B=0
+FAIL shot 84 corr_diff_edges=[4, 9, 11, 12, 13, 15, 20] pred A=1 B=0
+FAIL shot 151 corr_diff_edges=[2, 4, 8, 9] pred A=0 B=0
+FAIL shot 155 corr_diff_edges=[17, 18, 21, 23] pred A=0 B=0
+FAIL shot 192 corr_diff_edges=[2, 8, 14, 19, 23] pred A=1 B=0
+FAIL shot 200 corr_diff_edges=[11, 12, 16, 18, 21, 23] pred A=0 B=0
+FAIL shot 221 corr_diff_edges=[11, 12, 16, 17] pred A=0 B=0
+FAIL shot 269 corr_diff_edges=[11, 12, 16, 17] pred A=1 B=1
+FAIL shot 316 corr_diff_edges=[0, 2, 6, 7] pred A=0 B=0
+FAIL shot 328 corr_diff_edges=[17, 18, 21, 23] pred A=1 B=1
+FAIL shot 362 corr_diff_edges=[13, 14, 18, 19] pred A=0 B=0
+FAIL shot 364 corr_diff_edges=[13, 14, 18, 19] pred A=0 B=0
+FAIL shot 400 corr_diff_edges=[7, 8, 12, 13] pred A=0 B=0
+FAIL shot 454 corr_diff_edges=[11, 12, 15, 17, 20, 21] pred A=0 B=0
+FAIL shot 478 corr_diff_edges=[11, 12, 16, 17] pred A=0 B=0
+FAIL shot 503 corr_diff_edges=[0, 5, 10, 16, 21] pred A=0 B=1
+FAIL shot 592 corr_diff_edges=[7, 8, 12, 13] pred A=0 B=0
+FAIL shot 748 corr_diff_edges=[17, 18, 21, 23] pred A=0 B=0
+FAIL shot 770 corr_diff_edges=[17, 18, 21, 23] pred A=0 B=0
+INVARIANT A fail=0 B fail=0
+MISMATCH: 10000 shots, 214 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d5_r1_p0500_s1
+HDR d5_r1_p0500_s1 FAIL shot 84 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 192 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 503 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_p0500_s1 FAIL shot 907 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_p0500_s1 FAIL shot 1085 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_p0500_s1 FAIL shot 1119 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 1647 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 1725 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 1836 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 1878 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_p0500_s1 FAIL shot 2012 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 2042 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 2202 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 2491 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 2666 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_p0500_s1 FAIL shot 2837 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_p0500_s1 FAIL shot 2925 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 3015 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_p0500_s1 FAIL shot 3384 field=PRED_OBS0 A=1 B=0
+HDR d5_r1_p0500_s1 FAIL shot 3410 field=PRED_OBS0 A=0 B=1
+HDR d5_r1_p0500_s1 MISMATCH: 10000 shots, 50 fail
+COUNTERS d5_r1_p0500_s1 MISMATCH PRED_ONES rtl=1970 model=1958
+(exit 1)
+$ sim/run_shot.sh (QEC_D=7 QEC_ROUNDS=1, mutant RTL) d7_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 342633 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d7_r1.edges --dets d7_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=2581 overflows=0 events=36543
+(exit 0)
+$ model/compare.py rtl model --graph d7_r1.edges --dets d7_r1_p0500_s1.dets.b8
+FAIL shot 0 corr_diff_edges=[29, 30, 31, 32, 35, 40, 42, 47] pred A=1 B=1
+FAIL shot 1 corr_diff_edges=[19, 20, 26, 27] pred A=0 B=0
+FAIL shot 2 corr_diff_edges=[29, 30, 35, 37, 42, 43] pred A=0 B=0
+FAIL shot 4 corr_diff_edges=[19, 20, 26, 27] pred A=0 B=0
+FAIL shot 21 corr_diff_edges=[15, 16, 22, 23] pred A=0 B=0
+FAIL shot 65 corr_diff_edges=[11, 12, 18, 20, 26, 27] pred A=0 B=0
+FAIL shot 70 corr_diff_edges=[25, 26, 32, 33] pred A=0 B=0
+FAIL shot 73 corr_diff_edges=[2, 10, 18, 26, 33, 40, 47] pred A=0 B=1
+FAIL shot 81 corr_diff_edges=[4, 12, 20, 27, 33, 39, 45] pred A=0 B=1
+FAIL shot 85 corr_diff_edges=[9, 10, 16, 17] pred A=0 B=0
+FAIL shot 91 corr_diff_edges=[37, 38, 43, 45] pred A=0 B=0
+FAIL shot 92 corr_diff_edges=[9, 10, 16, 17, 23, 24, 30, 31] pred A=0 B=0
+FAIL shot 97 corr_diff_edges=[23, 24, 30, 31] pred A=0 B=0
+FAIL shot 104 corr_diff_edges=[2, 10, 18, 26, 34, 41, 47] pred A=1 B=0
+FAIL shot 107 corr_diff_edges=[2, 9, 15, 22, 29, 36, 43] pred A=0 B=1
+FAIL shot 115 corr_diff_edges=[0, 7, 14, 22, 29, 35, 42] pred A=0 B=1
+FAIL shot 144 corr_diff_edges=[9, 10, 16, 17] pred A=0 B=0
+FAIL shot 153 corr_diff_edges=[2, 9, 15, 22, 29, 36, 43] pred A=0 B=1
+FAIL shot 159 corr_diff_edges=[21, 22, 28, 30, 36, 37] pred A=0 B=0
+FAIL shot 165 corr_diff_edges=[15, 16, 22, 23] pred A=0 B=0
+INVARIANT A fail=0 B fail=0
+MISMATCH: 10000 shots, 1225 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d7_r1_p0500_s1
+HDR d7_r1_p0500_s1 FAIL shot 73 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 81 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 104 field=PRED_OBS0 A=1 B=0
+HDR d7_r1_p0500_s1 FAIL shot 107 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 115 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 153 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 172 field=PRED_OBS0 A=1 B=0
+HDR d7_r1_p0500_s1 FAIL shot 231 field=PRED_OBS0 A=1 B=0
+HDR d7_r1_p0500_s1 FAIL shot 270 field=PRED_OBS0 A=1 B=0
+HDR d7_r1_p0500_s1 FAIL shot 277 field=PRED_OBS0 A=1 B=0
+HDR d7_r1_p0500_s1 FAIL shot 319 field=PRED_OBS0 A=1 B=0
+HDR d7_r1_p0500_s1 FAIL shot 361 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 443 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 463 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 541 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 594 field=PRED_OBS0 A=1 B=0
+HDR d7_r1_p0500_s1 FAIL shot 605 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 610 field=PRED_OBS0 A=1 B=0
+HDR d7_r1_p0500_s1 FAIL shot 629 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 654 field=PRED_OBS0 A=1 B=0
+HDR d7_r1_p0500_s1 MISMATCH: 10000 shots, 377 fail
+COUNTERS d7_r1_p0500_s1 MISMATCH PRED_ONES rtl=2646 model=2581
+(exit 1)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=3, mutant RTL) d3_r3_p0300_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 247399 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d3_r3.edges --dets d3_r3_p0300_s1.dets.b8
+MODEL shots=10000 pred_ones=2549 overflows=0 events=19554
+(exit 0)
+$ model/compare.py rtl model --graph d3_r3.edges --dets d3_r3_p0300_s1.dets.b8
+FAIL shot 0 corr_diff_edges=[28, 38, 41] pred A=0 B=0
+FAIL shot 6 corr_diff_edges=[13, 17, 20, 39, 43, 46] pred A=0 B=0
+FAIL shot 9 corr_diff_edges=[0, 2, 10, 12, 13, 15] pred A=0 B=0
+FAIL shot 11 corr_diff_edges=[15, 18, 20] pred A=1 B=0
+FAIL shot 12 corr_diff_edges=[0, 3, 6, 15, 20, 24, 25, 28, 33] pred A=1 B=0
+FAIL shot 13 corr_diff_edges=[26, 29, 32] pred A=1 B=0
+FAIL shot 15 corr_diff_edges=[0, 4, 7, 13, 23, 26, 32, 35, 45] pred A=1 B=0
+FAIL shot 20 corr_diff_edges=[39, 43, 46] pred A=1 B=0
+FAIL shot 21 corr_diff_edges=[39, 43, 46] pred A=0 B=1
+FAIL shot 23 corr_diff_edges=[6, 9, 19] pred A=0 B=0
+FAIL shot 24 corr_diff_edges=[33, 37, 46] pred A=1 B=1
+FAIL shot 25 corr_diff_edges=[13, 17, 20] pred A=1 B=0
+FAIL shot 29 corr_diff_edges=[2, 5, 7] pred A=0 B=1
+FAIL shot 30 corr_diff_edges=[26, 30, 33, 39, 42, 45] pred A=1 B=1
+FAIL shot 34 corr_diff_edges=[32, 35, 45] pred A=0 B=0
+FAIL shot 35 corr_diff_edges=[33, 37, 46] pred A=1 B=1
+FAIL shot 37 corr_diff_edges=[2, 5, 7] pred A=1 B=0
+FAIL shot 40 corr_diff_edges=[0, 10, 13, 19, 22, 32] pred A=0 B=0
+FAIL shot 41 corr_diff_edges=[7, 11, 20] pred A=0 B=0
+FAIL shot 43 corr_diff_edges=[26, 29, 32] pred A=1 B=0
+INVARIANT A fail=0 B fail=0
+MISMATCH: 10000 shots, 4174 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d3_r3_p0300_s1
+HDR d3_r3_p0300_s1 FAIL shot 11 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 12 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 13 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 15 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 20 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 21 field=PRED_OBS0 A=0 B=1
+HDR d3_r3_p0300_s1 FAIL shot 25 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 29 field=PRED_OBS0 A=0 B=1
+HDR d3_r3_p0300_s1 FAIL shot 37 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 43 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 44 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 48 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 53 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 70 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 71 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 72 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 79 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 85 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 90 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 FAIL shot 93 field=PRED_OBS0 A=1 B=0
+HDR d3_r3_p0300_s1 MISMATCH: 10000 shots, 2119 fail
+COUNTERS d3_r3_p0300_s1 MISMATCH PRED_ONES rtl=3936 model=2549
+(exit 1)

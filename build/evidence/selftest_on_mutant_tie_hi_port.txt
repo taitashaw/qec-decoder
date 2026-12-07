@@ -1,0 +1,25 @@
+# Mutant tie_hi_port hand self-tests: rtl/qec_pe.sv line 38, 'for (int k = 0; k < MAXDEG; k++)' to 'for (int k = MAXDEG - 1; k >= 0; k--)'. Scratch copy, 2026-12-05 06:58 PST
+$ sim/selftest/check_selftests.py --randreset (mutant RTL)
+PASS [default] t00_empty: corr [] pred 0
+PASS [default] t01_bulk: corr [4] pred 0
+PASS [default] t02_boundary: corr [2] pred 1
+FAIL [default] t03_chain: corr [1, 5], want [0, 5]
+FAIL [default] t04_tie: corr [1], want [0]
+PASS [default] t05_meas: corr [22] pred 0
+PASS [default] t06_meas_first: corr [12] pred 0
+PASS [randreset] t00_empty: corr [] pred 0
+PASS [randreset] t01_bulk: corr [4] pred 0
+PASS [randreset] t02_boundary: corr [2] pred 1
+FAIL [randreset] t03_chain: corr [1, 5], want [0, 5]
+FAIL [randreset] t04_tie: corr [1], want [0]
+PASS [randreset] t05_meas: corr [22] pred 0
+PASS [randreset] t06_meas_first: corr [12] pred 0
+PASS [axi-stagger] t00_empty: corr [] pred 0
+PASS [axi-stagger] t01_bulk: corr [4] pred 0
+PASS [axi-stagger] t02_boundary: corr [2] pred 1
+FAIL [axi-stagger] t03_chain: corr [1, 5], want [0, 5]
+FAIL [axi-stagger] t04_tie: corr [1], want [0]
+PASS [axi-stagger] t05_meas: corr [22] pred 0
+PASS [axi-stagger] t06_meas_first: corr [12] pred 0
+TOTAL 21: 15 pass, 6 fail
+(exit 1)

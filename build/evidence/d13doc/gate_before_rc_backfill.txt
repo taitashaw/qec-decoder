@@ -1,0 +1,2 @@
+d13_r1 TIMING_GATE FAIL WNS 0.966 ns TNS 0.000 ns setup failing 0 of 8052 WHS 0.042 ns hold failing 0 of 8052 run failed
+d13_r13 TIMING_GATE PASS WNS 0.182 ns TNS 0.000 ns setup failing 0 of 89038 WHS 0.040 ns hold failing 0 of 89038

@@ -1,0 +1,32 @@
+# RTL in tb_qec --batch 64 mode vs model: pred, corr, header and counters, run 2026-11-23 17:43:54 PST
+d3_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+HDR d3_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r1_p0100_s1 MATCH
+d5_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+HDR d5_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r1_p0100_s1 MATCH
+d7_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+HDR d7_r1_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d7_r1_p0100_s1 MATCH
+d3_r3_p0100_s1 MATCH: 10000 shots, 0 fail
+HDR d3_r3_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r3_p0100_s1 MATCH
+d5_r5_p0100_s1 MATCH: 10000 shots, 0 fail
+HDR d5_r5_p0100_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r5_p0100_s1 MATCH
+d7_r7_p0100_s1 MATCH: 1000 shots, 0 fail
+HDR d7_r7_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d7_r7_p0100_s1 MATCH
+d9_r9_p0100_s1 MATCH: 1000 shots, 0 fail
+HDR d9_r9_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d9_r9_p0100_s1 MATCH
+d11_r11_p0100_s1 MATCH: 1000 shots, 0 fail
+HDR d11_r11_p0100_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d11_r11_p0100_s1 MATCH
+d9_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+HDR d9_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d9_r1_p0300_s1 MATCH
+d11_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+HDR d11_r1_p0300_s1 MATCH: 1000 shots, 0 fail
+COUNTERS d11_r1_p0300_s1 MATCH
+BATCH TOTAL rc=0

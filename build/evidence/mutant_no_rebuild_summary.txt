@@ -1,0 +1,38 @@
+# Mutant no_rebuild: rtl/qec_core.sv line 49, 'assign pe_load = load | rebuild;' to 'assign pe_load = load;'. Scratch copy, 2026-12-05 06:57 PST
+testbench d3_r1_p0500_s1: done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 163352 cycles simulated, 10000 shot(s) out (exit 0)
+compare d3_r1_p0500_s1: MATCH: 10000 shots, 0 fail; INVARIANT A fail=0 B fail=0
+header d3_r1_p0500_s1: HDR d3_r1_p0500_s1 MATCH: 10000 shots, 0 fail; COUNTERS d3_r1_p0500_s1 MATCH (exit 0)
+testbench d5_r1_p0500_s1: done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 226213 cycles simulated, 10000 shot(s) out (exit 0)
+compare d5_r1_p0500_s1: MISMATCH: 10000 shots, 14 fail; INVARIANT A fail=0 B fail=0
+header d5_r1_p0500_s1: HDR d5_r1_p0500_s1 MISMATCH: 10000 shots, 3 fail; COUNTERS d5_r1_p0500_s1 MISMATCH PRED_ONES rtl=1959 model=1958 (exit 1)
+testbench d7_r1_p0500_s1: done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 283464 cycles simulated, 10000 shot(s) out (exit 0)
+compare d7_r1_p0500_s1: MISMATCH: 10000 shots, 67 fail; INVARIANT A fail=0 B fail=0
+header d7_r1_p0500_s1: HDR d7_r1_p0500_s1 MISMATCH: 10000 shots, 19 fail; COUNTERS d7_r1_p0500_s1 MISMATCH PRED_ONES rtl=2578 model=2581 (exit 1)
+testbench d3_r3_p0300_s1: done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 229904 cycles simulated, 10000 shot(s) out (exit 0)
+compare d3_r3_p0300_s1: MATCH: 10000 shots, 0 fail; INVARIANT A fail=0 B fail=0
+header d3_r3_p0300_s1: HDR d3_r3_p0300_s1 MATCH: 10000 shots, 0 fail; COUNTERS d3_r3_p0300_s1 MATCH (exit 0)
+testbench d3_r1_xall: done 16 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 535 cycles simulated, 16 shot(s) out (exit 0)
+compare d3_r1_xall: MATCH: 16 shots, 0 fail; INVARIANT A fail=0 B fail=0
+header d3_r1_xall: HDR d3_r1_xall MATCH: 16 shots, 0 fail; COUNTERS d3_r1_xall MATCH (exit 0)
+testbench d5_r1_xall: done 4096 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 139836 cycles simulated, 4096 shot(s) out (exit 0)
+compare d5_r1_xall: MISMATCH: 4096 shots, 101 fail; INVARIANT A fail=0 B fail=0
+header d5_r1_xall: HDR d5_r1_xall MISMATCH: 4096 shots, 41 fail; COUNTERS d5_r1_xall MISMATCH PRED_ONES rtl=1684 model=1685 (exit 1)
+selftest: TOTAL 21: 21 pass, 0 fail (exit 0)
+testbench d3_r1_xfaults1: done 9 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 349 cycles simulated, 9 shot(s) out (exit 0)
+faults d3_r1: FAULTS shots=9 logical_fail=0 (exit 0)
+testbench d5_r1_xfaults2: done 325 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 9363 cycles simulated, 325 shot(s) out (exit 0)
+faults d5_r1: FAULTS shots=325 logical_fail=0 (exit 0)
+compare catch d5_r1_p0500_s1: bit-exact difference in 14 shot(s)
+compare catch d5_r1_p0500_s1: header difference in 3 shot(s)
+compare catch d5_r1_p0500_s1: counter difference PRED_ONES rtl=1959 model=1958
+compare catch d7_r1_p0500_s1: bit-exact difference in 67 shot(s)
+compare catch d7_r1_p0500_s1: header difference in 19 shot(s)
+compare catch d7_r1_p0500_s1: counter difference PRED_ONES rtl=2578 model=2581
+compare catch d5_r1_xall: bit-exact difference in 101 shot(s)
+compare catch d5_r1_xall: header difference in 41 shot(s)
+compare catch d5_r1_xall: counter difference PRED_ONES rtl=1684 model=1685
+CAUGHT_BY compare: yes
+CAUGHT_BY invariant: no
+CAUGHT_BY selftest: no
+CAUGHT_BY faults: no
+MUTANT CAUGHT

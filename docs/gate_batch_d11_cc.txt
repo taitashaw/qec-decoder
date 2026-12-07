@@ -1,0 +1,7 @@
+finished d11_r1_p0100_s101 rc=0
+finished d11_r1_p1500_s101 rc=0
+reference d11_r1_p0100_s101 rc=0
+reference d11_r1_p1500_s101 rc=0
+PASS d11_r1_p0100_s101: 1000 shots, predictions, corrections and cycles equal
+PASS d11_r1_p1500_s101: 1000 shots, predictions, corrections and cycles equal
+ALL_MATCH

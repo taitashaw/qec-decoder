@@ -1,0 +1,19 @@
+# Distance fault check d=5 rounds=5: every set of 1 to W=2 edges, RTL vs model and vs true observable, run 2026-11-23 17:41 PST
+$ make_exhaustive.py --graph d5_r5.edges --mode faults --max-weight 2
+EXHAUSTIVE d=5 rounds=5 mode=faults max_weight=2 nedge=210 shots=22155 obs_ones=5430
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=5) d5_r5_xfaults2.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top.o Vqec_top___024root__DepSet_h07ae451d__0.o Vqec_top___024root__DepSet_he38a44a4__0.o Vqec_top___024root__DepSet_he38a44a4__1.o Vqec_top___024root__DepSet_he38a44a4__2.o Vqec_top__ConstPool_0.o Vqec_top___024root__Slow.o Vqec_top___024root__DepSet_h07ae451d__0__Slow.o Vqec_top___024root__DepSet_he38a44a4__0__Slow.o Vqec_top___024root__DepSet_he38a44a4__1__Slow.o Vqec_top__Syms.o
+ID 0x51454344
+done 22155 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 771402 cycles simulated
+$ model/qec_model.py --graph d5_r5.edges --dets d5_r5_xfaults2.dets.b8
+MODEL shots=22155 pred_ones=5430 overflows=0 events=74080
+$ model/compare.py rtl model --graph d5_r5.edges --dets d5_r5_xfaults2.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 22155 shots, 0 fail
+$ sim/hdr_check.py rtl model
+HDR d5_r5_xfaults2.rtl MATCH: 22155 shots, 0 fail
+COUNTERS d5_r5_xfaults2.rtl MATCH
+$ check_faults.py --pred d5_r5_xfaults2.rtl.pred.01 --obs d5_r5_xfaults2.obs.01
+FAULTS shots=22155 logical_fail=0
+$ check_faults.py --pred d5_r5_xfaults2.model.pred.01 --obs d5_r5_xfaults2.obs.01
+FAULTS shots=22155 logical_fail=0

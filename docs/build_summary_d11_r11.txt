@@ -1,0 +1,48 @@
+qec ZCU104 build summary (2026-12-05 10:53:38 PST)
+rtl_dir           <run>/vivado2/rtl
+part / board      xczu7ev-ffvc1156-2-e / xilinx.com:zcu104:part0:1.1
+code distance D   11
+rounds            11
+NZDET             720
+mm2s framer BEATS 12
+git HEAD          13cafca27a0a71cc70a171183c8eed02a9ce9066 (clean)
+rtl sha256        86cea648e93e3bf99c288206efbf09f5aecece82a9ce17d7812d0ef0a4e90ed6  qec_axi.v
+rtl sha256        d8502973a89e9fa11430fa753d8a07a01b39105e13f06b8f7bd3bbb439d52755  qec_axil.sv
+rtl sha256        51341ab6083e6477544d2340d5853979658ec982ff8914bd4365b95deeff9b7a  qec_axis_in.sv
+rtl sha256        3c8866995b6e1f5fcbd5f1726de8e36918409046aa202a90e17cfef6934a3ce6  qec_axis_out.sv
+rtl sha256        70d7b04bf8e9f7109f40c207d2a5341a208924b3c2125e1c7c3b2b3ad361ce85  qec_core.sv
+rtl sha256        b9aea6b52055038151b4005758044ffe97cf2226acb780c2e4d2d3295e647d9a  qec_ctrl.sv
+rtl sha256        be639b1056d3ba0e0d79dcea2e986de73aa03362e5da52d9f0ff00a85b493050  qec_edge.sv
+rtl sha256        c7094a7d02ec0fa3b97b94495d23639695c33e15c4c15eea2db5dbf075815319  qec_pe.sv
+rtl sha256        8e862ffcd55cb6b176e1de1d4368bbd2ee03f6ae57e808e9751b49a19e737e75  qec_pkg.sv
+rtl sha256        96a212486d335990d2a44009191a358476b6fca051a042e9988c0041a4aa03c7  qec_reduce.sv
+rtl sha256        ef3fd144ef1455d78ceaaca09c639393688acc0102b82c50ef40c2ed72b23985  qec_stats.sv
+rtl sha256        4bcc7eca4e14c243ad03f9a6f194a34e3ab5dc5a3862a2e9e1482dbc77e7405e  qec_top.sv
+framer sha256     0d717e522a52058504b906fff6bec6aeef26b64a0260e39182ed1978edadff8e  qec_mm2s_framer.v
+timing            all user specified timing constraints are met
+WNS               0.660 ns
+TNS               0.000 ns
+setup failing     0 of 67620 endpoints
+WHS               0.011 ns
+THS               0.000 ns
+hold failing      0 of 67620 endpoints
+WPWS              3.500 ns (pulse width failing 0 of 27697)
+LUT               107172
+FF                26950
+BRAM tiles        3
+URAM              0
+DSP               0
+pl_clk0           requested 100 MHz, actual 100.000000 MHz (FREQ_HZ 100000000)
+clock             clk_pl_0 period 10.000 ns (100.000 MHz)
+qec window        0xA0000000 to 0xA0000FFF (4 KB), M_AXI_HPM0_FPD 32-bit
+dma window        0xA0010000 to 0xA001FFFF (64 KB)
+dma streams       MM2S -> mm2s_framer -> qec/s_axis, qec/m_axis -> S2MM, HP0/HP1 FPD
+interrupt         pl_ps_irq0 bit 0 mm2s_introut, bit 1 s2mm_introut, bit 2 qec/irq
+bitstream         <build>/vivado2/zcu104/d11_r11/qec_zcu104.bit
+bitstream size    19311227 bytes
+bitstream sha256  d2e2e52460194aa54c45d6d4764d1fadf851bc6a1e7d74ad78777cf6898326f1
+xsa               <build>/vivado2/zcu104/d11_r11/qec_zcu104.xsa (4775668 bytes)
+critical warnings synth_1 0, impl_1 0 (runme.log)
+reports           <build>/vivado2/zcu104/d11_r11/reports
+
+note: first attempt at 125 MHz (CLK_NS 8.000 from build/ooc/d11_r11/summary.txt) built at the same git HEAD, MemoryMax=28G, and failed the gate: WNS -0.215 ns, TNS -1.855 ns, setup failing 11 of 67719 endpoints, WHS 0.011 ns (build.sh rc 2, bitstream not used). A configuration that fails timing is rebuilt at the next lower clock (150, 125, then 100 MHz), so the pair was rebuilt at 100 MHz, which passes (this file). An earlier attempt at MemoryMax=16G was OOM-killed in synthesis (rc 143) and produced no result.

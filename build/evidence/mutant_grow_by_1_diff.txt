@@ -1,0 +1,12 @@
+# Mutation: rtl/qec_edge.sv line 31, '{2'b0, u_odd} + {2'b0, v_act}' to '{2'b0, u_odd | v_act}'. Scratch copy, 2026-12-05 06:57 PST
+--- rtl/qec_edge.sv
++++ build/mutant/grow_by_1/rtl/qec_edge.sv
+@@ -28,7 +28,7 @@
+   assign full = (s == 2'd2);
+ 
+   // SPEC 4.4 step 4: s = min(2, s + act(u) + act(v)) when s < 2 and cid(u) != cid(v), else keep s.
+-  assign s_sum  = {1'b0, s} + {2'b0, u_odd} + {2'b0, v_act};
++  assign s_sum  = {1'b0, s} + {2'b0, u_odd | v_act};
+   assign s_next = (full || u_cid == v_id) ? s : ((s_sum >= 3'd2) ? 2'd2 : s_sum[1:0]);
+ 
+   always_ff @(posedge clk) begin

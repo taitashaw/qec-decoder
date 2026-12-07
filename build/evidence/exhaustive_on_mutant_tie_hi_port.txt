@@ -1,0 +1,63 @@
+# Mutant tie_hi_port d3_r1 and d5_r1 exhaustive sweeps, RTL vs model: rtl/qec_pe.sv line 38, 'for (int k = 0; k < MAXDEG; k++)' to 'for (int k = MAXDEG - 1; k >= 0; k--)'. Scratch copy, 2026-12-05 06:58 PST
+$ make_exhaustive.py --graph d3_r1.edges --mode all
+EXHAUSTIVE d=3 rounds=1 mode=all nzdet=4 shots=16
+(exit 0)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_xall.dets.b8
+ID 0x51454344
+done 16 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 588 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d3_r1.edges --dets d3_r1_xall.dets.b8
+MODEL shots=16 pred_ones=5 overflows=0 events=32
+(exit 0)
+$ model/compare.py rtl model --graph d3_r1.edges --dets d3_r1_xall.dets.b8
+FAIL shot 2 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 4 corr_diff_edges=[7, 8] pred A=0 B=0
+FAIL shot 5 corr_diff_edges=[7, 8] pred A=0 B=0
+FAIL shot 7 corr_diff_edges=[0, 1, 7, 8] pred A=1 B=1
+FAIL shot 10 corr_diff_edges=[0, 1] pred A=0 B=0
+FAIL shot 14 corr_diff_edges=[0, 1, 7, 8] pred A=0 B=0
+INVARIANT A fail=0 B fail=0
+MISMATCH: 16 shots, 6 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d3_r1_xall
+HDR d3_r1_xall MATCH: 16 shots, 0 fail
+COUNTERS d3_r1_xall MATCH
+(exit 0)
+$ make_exhaustive.py --graph d5_r1.edges --mode all
+EXHAUSTIVE d=5 rounds=1 mode=all nzdet=12 shots=4096
+(exit 0)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_xall.dets.b8
+ID 0x51454344
+done 4096 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 164368 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_xall.dets.b8
+MODEL shots=4096 pred_ones=1685 overflows=0 events=24576
+(exit 0)
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_xall.dets.b8
+FAIL shot 1 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 4 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 6 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 8 corr_diff_edges=[15, 16, 20, 22] pred A=0 B=0
+FAIL shot 12 corr_diff_edges=[5, 6, 10, 11] pred A=0 B=0
+FAIL shot 13 corr_diff_edges=[0, 1, 5, 6, 10, 11] pred A=1 B=1
+FAIL shot 14 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 16 corr_diff_edges=[0, 3, 6, 7] pred A=1 B=1
+FAIL shot 17 corr_diff_edges=[5, 6, 10, 11] pred A=0 B=0
+FAIL shot 21 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 23 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 25 corr_diff_edges=[1, 3, 6, 7, 15, 16, 20, 22] pred A=0 B=0
+FAIL shot 28 corr_diff_edges=[0, 1, 5, 6, 10, 11] pred A=1 B=1
+FAIL shot 29 corr_diff_edges=[5, 6, 10, 11] pred A=0 B=0
+FAIL shot 31 corr_diff_edges=[0, 1] pred A=1 B=1
+FAIL shot 32 corr_diff_edges=[21, 22] pred A=0 B=0
+FAIL shot 34 corr_diff_edges=[21, 22] pred A=0 B=0
+FAIL shot 35 corr_diff_edges=[15, 16, 20, 21] pred A=0 B=0
+FAIL shot 36 corr_diff_edges=[0, 1, 21, 22] pred A=1 B=1
+FAIL shot 37 corr_diff_edges=[21, 22] pred A=0 B=0
+INVARIANT A fail=0 B fail=0
+MISMATCH: 4096 shots, 3148 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d5_r1_xall
+HDR d5_r1_xall MATCH: 4096 shots, 0 fail
+COUNTERS d5_r1_xall MATCH
+(exit 0)

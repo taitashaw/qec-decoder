@@ -1,0 +1,34 @@
+# Mutant b_grows hand self-tests: rtl/qec_core.sv line 64, 'assign nb_odd[k] = 1'b0;' to 'assign nb_odd[k] = 1'b1;'. Scratch copy, 2026-12-05 06:57 PST
+$ sim/selftest/check_selftests.py --randreset (mutant RTL)
+PASS [default] t00_empty: corr [] pred 0
+PASS [default] t01_bulk: corr [4] pred 0
+  default t02_boundary: tb_qec: INVARIANT shot 0: syndrome mismatch: dets 0001 corr 0000
+FAIL [default] t02_boundary: simulator exit 3
+  default t03_chain: tb_qec: INVARIANT shot 0: syndrome mismatch: dets 100000000000 corr 000000000000
+FAIL [default] t03_chain: simulator exit 3
+  default t04_tie: tb_qec: INVARIANT shot 0: syndrome mismatch: dets 0100 corr 0000
+FAIL [default] t04_tie: simulator exit 3
+PASS [default] t05_meas: corr [22] pred 0
+PASS [default] t06_meas_first: corr [12] pred 0
+PASS [randreset] t00_empty: corr [] pred 0
+PASS [randreset] t01_bulk: corr [4] pred 0
+  randreset t02_boundary: tb_qec: INVARIANT shot 0: syndrome mismatch: dets 0001 corr 0000
+FAIL [randreset] t02_boundary: simulator exit 3
+  randreset t03_chain: tb_qec: INVARIANT shot 0: syndrome mismatch: dets 100000000000 corr 000000000000
+FAIL [randreset] t03_chain: simulator exit 3
+  randreset t04_tie: tb_qec: INVARIANT shot 0: syndrome mismatch: dets 0100 corr 0000
+FAIL [randreset] t04_tie: simulator exit 3
+PASS [randreset] t05_meas: corr [22] pred 0
+PASS [randreset] t06_meas_first: corr [12] pred 0
+PASS [axi-stagger] t00_empty: corr [] pred 0
+PASS [axi-stagger] t01_bulk: corr [4] pred 0
+  axi-stagger t02_boundary: tb_qec: INVARIANT shot 0: syndrome mismatch: dets 0001 corr 0000
+FAIL [axi-stagger] t02_boundary: simulator exit 3
+  axi-stagger t03_chain: tb_qec: INVARIANT shot 0: syndrome mismatch: dets 100000000000 corr 000000000000
+FAIL [axi-stagger] t03_chain: simulator exit 3
+  axi-stagger t04_tie: tb_qec: INVARIANT shot 0: syndrome mismatch: dets 0100 corr 0000
+FAIL [axi-stagger] t04_tie: simulator exit 3
+PASS [axi-stagger] t05_meas: corr [22] pred 0
+PASS [axi-stagger] t06_meas_first: corr [12] pred 0
+TOTAL 21: 12 pass, 9 fail
+(exit 1)

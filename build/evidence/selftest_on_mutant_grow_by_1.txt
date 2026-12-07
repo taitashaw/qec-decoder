@@ -1,0 +1,25 @@
+# Mutant grow_by_1 hand self-tests: rtl/qec_edge.sv line 31, '{2'b0, u_odd} + {2'b0, v_act}' to '{2'b0, u_odd | v_act}'. Scratch copy, 2026-12-05 06:57 PST
+$ sim/selftest/check_selftests.py --randreset (mutant RTL)
+PASS [default] t00_empty: corr [] pred 0
+FAIL [default] t01_bulk: corr [0, 7], want [4]
+PASS [default] t02_boundary: corr [2] pred 1
+PASS [default] t03_chain: corr [0, 5] pred 1
+PASS [default] t04_tie: corr [0] pred 1
+FAIL [default] t05_meas: weight 2, want 1
+FAIL [default] t06_meas_first: weight 2, want 1
+PASS [randreset] t00_empty: corr [] pred 0
+FAIL [randreset] t01_bulk: corr [0, 7], want [4]
+PASS [randreset] t02_boundary: corr [2] pred 1
+PASS [randreset] t03_chain: corr [0, 5] pred 1
+PASS [randreset] t04_tie: corr [0] pred 1
+FAIL [randreset] t05_meas: weight 2, want 1
+FAIL [randreset] t06_meas_first: weight 2, want 1
+PASS [axi-stagger] t00_empty: corr [] pred 0
+FAIL [axi-stagger] t01_bulk: corr [0, 7], want [4]
+PASS [axi-stagger] t02_boundary: corr [2] pred 1
+PASS [axi-stagger] t03_chain: corr [0, 5] pred 1
+PASS [axi-stagger] t04_tie: corr [0] pred 1
+FAIL [axi-stagger] t05_meas: weight 2, want 1
+FAIL [axi-stagger] t06_meas_first: weight 2, want 1
+TOTAL 21: 12 pass, 9 fail
+(exit 1)

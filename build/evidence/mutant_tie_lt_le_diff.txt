@@ -1,0 +1,12 @@
+# Mutation: rtl/qec_pe.sv line 39, 'nb_cid[k] < best_cid' to 'nb_cid[k] <= best_cid'. Scratch copy, 2026-11-23 08:27 PST
+--- rtl/qec_pe.sv
++++ build/mutant/tie_lt_le/rtl/qec_pe.sv
+@@ -36,7 +36,7 @@
+     best_cid  = cid;
+     best_port = parent;
+     for (int k = 0; k < MAXDEG; k++)
+-      if (nb_full[k] && (nb_cid[k] < best_cid)) begin best_cid = nb_cid[k]; best_port = PKW'(k); end  // tie compare (S4-c), A2.9 mutant tie_lt_le
++      if (nb_full[k] && (nb_cid[k] <= best_cid)) begin best_cid = nb_cid[k]; best_port = PKW'(k); end  // tie compare (S4-c), A2.9 mutant tie_lt_le
+     parent_nx = best_port;
+     st_odd_nx = m ^ (^(nb_full & nb_child & nb_st_odd));
+     odd_nx    = (parent == PROOT) ? st_odd : |(par_onehot & nb_odd);

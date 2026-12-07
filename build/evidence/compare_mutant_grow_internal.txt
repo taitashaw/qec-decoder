@@ -1,0 +1,86 @@
+# Mutant grow_internal regression shots, RTL vs model: rtl/qec_edge.sv line 32, '(full || u_cid == v_id)' to '(full)'. Scratch copy, 2026-12-05 06:57 PST
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 175506 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d3_r1.edges --dets d3_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=1236 overflows=0 events=5457
+(exit 0)
+$ model/compare.py rtl model --graph d3_r1.edges --dets d3_r1_p0500_s1.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 10000 shots, 0 fail
+(exit 0)
+$ sim/hdr_check.py rtl model --name d3_r1_p0500_s1
+HDR d3_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r1_p0500_s1 MATCH
+(exit 0)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 256162 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=1958 overflows=0 events=17621
+(exit 0)
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_p0500_s1.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 10000 shots, 0 fail
+(exit 0)
+$ sim/hdr_check.py rtl model --name d5_r1_p0500_s1
+HDR d5_r1_p0500_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d5_r1_p0500_s1 MATCH
+(exit 0)
+$ sim/run_shot.sh (QEC_D=7 QEC_ROUNDS=1, mutant RTL) d7_r1_p0500_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 331366 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d7_r1.edges --dets d7_r1_p0500_s1.dets.b8
+MODEL shots=10000 pred_ones=2581 overflows=0 events=36543
+(exit 0)
+$ model/compare.py rtl model --graph d7_r1.edges --dets d7_r1_p0500_s1.dets.b8
+FAIL shot 94 corr_diff_edges=[15, 16, 22, 23] pred A=1 B=1
+FAIL shot 1736 corr_diff_edges=[21, 22, 28, 29] pred A=0 B=0
+FAIL shot 2054 corr_diff_edges=[0, 8, 16, 23, 29, 36, 43] pred A=1 B=0
+FAIL shot 2064 corr_diff_edges=[11, 12, 18, 19] pred A=1 B=1
+FAIL shot 2112 corr_diff_edges=[11, 12, 18, 19] pred A=1 B=1
+FAIL shot 2369 corr_diff_edges=[33, 34, 39, 41, 45, 47] pred A=0 B=0
+FAIL shot 2436 corr_diff_edges=[33, 34, 40, 41] pred A=1 B=1
+FAIL shot 2635 corr_diff_edges=[17, 18, 24, 25] pred A=1 B=1
+FAIL shot 3013 corr_diff_edges=[2, 9, 16, 24, 31, 37, 43] pred A=0 B=1
+FAIL shot 4123 corr_diff_edges=[29, 30, 36, 37] pred A=1 B=1
+FAIL shot 6554 corr_diff_edges=[7, 8, 14, 15] pred A=1 B=1
+FAIL shot 6888 corr_diff_edges=[15, 16, 22, 23] pred A=1 B=1
+FAIL shot 7588 corr_diff_edges=[0, 7, 14, 22, 30, 31, 32, 39, 45] pred A=0 B=1
+FAIL shot 7715 corr_diff_edges=[9, 10, 16, 17, 29, 30, 36, 37] pred A=0 B=0
+FAIL shot 8107 corr_diff_edges=[21, 22, 28, 29] pred A=0 B=0
+FAIL shot 9187 corr_diff_edges=[11, 12, 18, 19] pred A=0 B=0
+FAIL shot 9761 corr_diff_edges=[31, 32, 38, 39] pred A=0 B=0
+FAIL shot 9865 corr_diff_edges=[9, 10, 16, 17, 31, 32, 38, 39] pred A=0 B=0
+INVARIANT A fail=0 B fail=0
+MISMATCH: 10000 shots, 18 fail
+(exit 1)
+$ sim/hdr_check.py rtl model --name d7_r1_p0500_s1
+HDR d7_r1_p0500_s1 FAIL shot 2054 field=PRED_OBS0 A=1 B=0
+HDR d7_r1_p0500_s1 FAIL shot 3013 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 FAIL shot 7588 field=PRED_OBS0 A=0 B=1
+HDR d7_r1_p0500_s1 MISMATCH: 10000 shots, 3 fail
+COUNTERS d7_r1_p0500_s1 MISMATCH PRED_ONES rtl=2580 model=2581
+(exit 1)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=3, mutant RTL) d3_r3_p0300_s1.dets.b8
+Archive ar -rcs Vqec_top__ALL.a Vqec_top__ALL.o
+ID 0x51454344
+done 10000 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 258915 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d3_r3.edges --dets d3_r3_p0300_s1.dets.b8
+MODEL shots=10000 pred_ones=2549 overflows=0 events=19554
+(exit 0)
+$ model/compare.py rtl model --graph d3_r3.edges --dets d3_r3_p0300_s1.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 10000 shots, 0 fail
+(exit 0)
+$ sim/hdr_check.py rtl model --name d3_r3_p0300_s1
+HDR d3_r3_p0300_s1 MATCH: 10000 shots, 0 fail
+COUNTERS d3_r3_p0300_s1 MATCH
+(exit 0)

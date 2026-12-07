@@ -1,0 +1,18 @@
+MM2S framer block design check, QEC_STOP_AFTER_BD = 1, stub RTL, Vivado 2025.2 (2026-11-23 14:14 PST)
+QEC_FLOW QEC_D 5 QEC_ROUNDS 5 QEC_PL0_MHZ 150
+QEC_FLOW NZDET 72 BEATS 2 framer boards/zcu104/hdl/qec_mm2s_framer.v
+QEC_RTL git_head 660fdadb375429bc091129c53cf492d8b91ba7c3 (clean)
+QEC_FRAMER BEATS 2
+QEC_VALIDATE rc 0 
+QEC_FRAMER axi_dma_0/M_AXIS_MM2S -> mm2s_framer (BEATS 2) -> qec/s_axis
+QEC_RESULT BD_ONLY (QEC_STOP_AFTER_BD = 1)
+QEC_FLOW deleted old WD/out/SUMMARY.txt
+QEC_FLOW deleted old WD/out/qec_zcu104.bit
+QEC_FLOW deleted old WD/out/qec_zcu104.xsa
+QEC_FLOW QEC_D 11 QEC_ROUNDS 11 QEC_PL0_MHZ 150
+QEC_FLOW NZDET 720 BEATS 12 framer boards/zcu104/hdl/qec_mm2s_framer.v
+QEC_RTL git_head 660fdadb375429bc091129c53cf492d8b91ba7c3 (clean)
+QEC_FRAMER BEATS 12
+QEC_VALIDATE rc 0 
+QEC_FRAMER axi_dma_0/M_AXIS_MM2S -> mm2s_framer (BEATS 12) -> qec/s_axis
+QEC_RESULT BD_ONLY (QEC_STOP_AFTER_BD = 1)

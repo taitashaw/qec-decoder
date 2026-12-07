@@ -1,0 +1,37 @@
+# Mutant noop d3_r1 and d5_r1 exhaustive sweeps, RTL vs model: rtl/qec_pe.sv line 39, 'nb_cid[k] < best_cid' to 'nb_cid[k] < best_cid /* noop */'. Scratch copy, 2026-12-05 06:57 PST
+$ make_exhaustive.py --graph d3_r1.edges --mode all
+EXHAUSTIVE d=3 rounds=1 mode=all nzdet=4 shots=16
+(exit 0)
+$ sim/run_shot.sh (QEC_D=3 QEC_ROUNDS=1, mutant RTL) d3_r1_xall.dets.b8
+ID 0x51454344
+done 16 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 588 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d3_r1.edges --dets d3_r1_xall.dets.b8
+MODEL shots=16 pred_ones=5 overflows=0 events=32
+(exit 0)
+$ model/compare.py rtl model --graph d3_r1.edges --dets d3_r1_xall.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 16 shots, 0 fail
+(exit 0)
+$ sim/hdr_check.py rtl model --name d3_r1_xall
+HDR d3_r1_xall MATCH: 16 shots, 0 fail
+COUNTERS d3_r1_xall MATCH
+(exit 0)
+$ make_exhaustive.py --graph d5_r1.edges --mode all
+EXHAUSTIVE d=5 rounds=1 mode=all nzdet=12 shots=4096
+(exit 0)
+$ sim/run_shot.sh (QEC_D=5 QEC_ROUNDS=1, mutant RTL) d5_r1_xall.dets.b8
+ID 0x51454344
+done 4096 shot(s), 0 invariant failure(s), 0 LEN_ERR, 0 OVERFLOW, 0 counter mismatch(es), 164041 cycles simulated
+(exit 0)
+$ model/qec_model.py --graph d5_r1.edges --dets d5_r1_xall.dets.b8
+MODEL shots=4096 pred_ones=1685 overflows=0 events=24576
+(exit 0)
+$ model/compare.py rtl model --graph d5_r1.edges --dets d5_r1_xall.dets.b8
+INVARIANT A fail=0 B fail=0
+MATCH: 4096 shots, 0 fail
+(exit 0)
+$ sim/hdr_check.py rtl model --name d5_r1_xall
+HDR d5_r1_xall MATCH: 4096 shots, 0 fail
+COUNTERS d5_r1_xall MATCH
+(exit 0)

@@ -1,0 +1,18 @@
+# run_integ.sh check, 2026-12-05 14:30:22 PST
+TB   INTEG TB OK d3_r1: K 4 shots in one MM2S transfer of 4 beats, DMA TLAST 1 time(s), qec_top saw 4 packets of 1 beat(s) (TLAST on beat 0 of each shot); 4 results of 2 beats, SEQ 0 to 3, LEN_ERR 0, OVERFLOW 0, m_axis TLAST on the last beat of result 4 only; irq rose once at the S2MM TLAST beat (1343603 ps); counters SHOTS_IN 4 SHOTS_DONE 4 consistent
+CMP  corr.01 byte-identical: sim c42ef92c76dec892 model c42ef92c76dec892 (4 lines)
+CMP  pred.01 byte-identical: sim b692935a446f9a44 model b692935a446f9a44 (4 lines)
+SIM  corr.01: 100000110 000000010 000010000 000000100 pred.01: 1 0 0 0 
+SIM  res.bin 64 bytes
+LOG  IDENTITY ID 0x51454344 VERSION 0x00010000 d3_r1 NZDET 4 BEATS 1 RES_BEATS 2 NEDGE 9 CLK_MHZ 150
+LOG  COUNTERS SHOTS_IN 4 SHOTS_DONE 4 LEN_ERRS 0 OVERFLOWS 0 PRED_ONES 1 EVENTS_TOTAL 7
+LOG  COUNTERS CYCLES_LAST 49 CYCLES_MAX 56 CYCLES_SUM 187 STATUS 0x2
+LOG  RESULT 0 header 0x0000002100000301 PRED_OBS0 1 LEN_ERR 0 OVERFLOW 0 NUM_EVENTS 3 SEQ 0 CYCLES 33
+LOG  RESULT 1 header 0x0000003801000100 PRED_OBS0 0 LEN_ERR 0 OVERFLOW 0 NUM_EVENTS 1 SEQ 1 CYCLES 56
+LOG  RESULT 2 header 0x0000003102000200 PRED_OBS0 0 LEN_ERR 0 OVERFLOW 0 NUM_EVENTS 2 SEQ 2 CYCLES 49
+LOG  RESULT 3 header 0x0000003103000100 PRED_OBS0 0 LEN_ERR 0 OVERFLOW 0 NUM_EVENTS 1 SEQ 3 CYCLES 49
+CTL  INTEG CONTROL no framer: one MM2S transfer of 4 shots (4 beats, DMA TLAST on beat 3 only) reached qec_top as 1 packet(s); 1 result(s) of 4, first header 0x0000000900000002 (LEN_ERR 1, NUM_EVENTS 0, SEQ 0); S2MM got 16 of 64 bytes, TLAST seen 0, mm2s_done 1, waited 20000 cycles; SHOTS_IN 1 SHOTS_DONE 1 LEN_ERRS 1 STATUS.ERR_SEEN 1; defect shown 1
+CTL  COUNTERS SHOTS_IN 1 SHOTS_DONE 1 LEN_ERRS 1 OVERFLOWS 0 PRED_ONES 0 EVENTS_TOTAL 0
+CTL  COUNTERS CYCLES_LAST 9 CYCLES_MAX 9 CYCLES_SUM 9 STATUS 0x4
+CTL  RESULT 0 header 0x0000000900000002 PRED_OBS0 0 LEN_ERR 1 OVERFLOW 0 NUM_EVENTS 0 SEQ 0 CYCLES 9
+INTEG PASS d3_r1: one MM2S transfer of 4 shots (4 beats, DMA TLAST on the last beat only) through mm2s_framer (BEATS 1) into qec_axi gave 4 results of 2 beats, SEQ 0 to 3, LEN_ERR 0, OVERFLOW 0, TLAST on the last result beat (BATCH_LEN 4), corr.01 and pred.01 byte-identical to model/qec_model.py

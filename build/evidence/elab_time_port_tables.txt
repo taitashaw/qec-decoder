@@ -1,0 +1,23 @@
+# qec_core port tables: elaboration time and same-netlist checks, run 2026-11-23 14:58 PST
+# base = rtl/ at 660fdad (rtl/ unchanged since 235dd6d; development commits, history not published), new = rtl/ with the qec_pkg PORTS table. Machine load average about 30 during the runs.
+# verilator 5.020 --lint-only -Wall --top-module qec_core (rc=1 on both sides is the 5 UNUSEDPARAM warnings of qec_pkg names that qec_core alone does not read)
+base LINT qec_core d3_r1 rc=1 0.4 s
+base LINT qec_core d7_r7 rc=1 49.4 s
+base LINT qec_core d9_r9 rc=1 206.3 s
+base LINT qec_core d11_r11 rc=124 420.0 s (stopped by timeout, not finished)
+new LINT qec_core d3_r1 rc=1 0.2 s
+new LINT qec_core d7_r7 rc=1 4.1 s
+new LINT qec_core d9_r9 rc=1 11.2 s
+new LINT qec_core d11_r11 rc=1 28.6 s
+# make -C sim D=11 ROUNDS=11 lint (qec_top, -Wall) under timeout 180
+base make lint d11_r11 rc=124 180 s (stopped by timeout, not finished)
+new make lint d11_r11 rc=0 26.5 s
+# Vivado 2025.2 synth_design -rtl -mode out_of_context, top qec_top, new RTL
+new ELAB_RESULT d3_r1 ok seconds=29 qec_edge=9 qec_pe=4
+new ELAB_RESULT d11_r11 ok seconds=100 qec_edge=2112 qec_pe=720
+# verilator --cc -O3 of qec_top from one path, base then new: generated C++ compared after renaming the Vlvbound temp hash
+GEN d3_r1: 12 C++ files, 0 differ
+GEN d5_r5: 15 C++ files, 0 differ
+GEN d7_r7: 21 C++ files, 0 differ
+# every regress and exhaustive shot file decoded again with the base RTL; .pred.01, .corr.01 and .res.bin byte-compared with the new RTL outputs
+BYTES 60 files same, 0 differ (20 shot files x 3 outputs)
