@@ -152,10 +152,11 @@ of the 750,000 shots it decoded at these points. Click a plot to enlarge it.</su
 ## Why a hardware decoder
 
 A quantum computer with error correction measures its stabilizers again and again. A decoder
-must read each round of results and decide which errors happened before the next rounds pile up.
-If the decoder falls behind, the backlog grows and the computation stalls. Software decoders on a
-CPU are accurate, but their run time varies from shot to shot. An FPGA decoder sits next to the
-control electronics and gives a short, bounded decode time on every shot.
+must read each round of results and work out a likely set of errors before the next rounds pile
+up. If the decoder falls behind, the backlog grows and the computation stalls. Software decoders on
+a CPU are accurate. An FPGA decoder can sit next to the control electronics and decode in dedicated
+parallel hardware. In qec the decode time still varies from shot to shot: a mean of 70 to 480 ns
+per shot at p = 1% in RTL simulation, with no worst-case bound claimed (see [Latency](#latency)).
 
 qec is a complete, small, checked example of that idea: the RTL, a bit-exact reference model, the
 test benches, the Vivado block design with DMA and its build flow, the build summaries of ten
