@@ -1,0 +1,39 @@
+# Vivado generated project state. Keep the .xpr and .srcs tree tracked.
+hw/*.cache/
+hw/*.gen/
+hw/*.hw/
+hw/*.ip_user_files/
+hw/*.runs/
+hw/*.sim/
+hw/.Xil/
+hw/*.jou
+hw/*.log
+hw/*_backup.*
+hw/vivado_pid*.str
+
+# Generated reports and hardware exports.
+reports/
+xsa/
+*.bit
+*.bin
+*.elf
+*.xsa
+*.xpfm
+*.dcp
+*.ltx
+
+# Vitis workspace products. Keep only the application source and metadata that
+# are intentionally maintained in the repository.
+sw/vitis_workspace/*
+!sw/vitis_workspace/hello_world/
+sw/vitis_workspace/hello_world/*
+!sw/vitis_workspace/hello_world/src/
+sw/vitis_workspace/hello_world/src/*
+!sw/vitis_workspace/hello_world/src/helloworld.c
+
+# Local board-tool and editor files.
+*.wdb
+*.wcfg
+*.str
+.Xil/
+*.backup.log
